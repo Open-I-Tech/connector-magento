@@ -648,14 +648,6 @@ msgid "Server Env Defaults"
 msgstr ""
 
 #. module: magento_base
-#: model:ir.model.fields,help:magento_base.field_magento_backend__resend_all_from
-msgid ""
-"Set by « Resend everything to the site ». Every value accepted or refused by"
-" the site before this moment is sent again at the next pass of each flow, as"
-" if it had never been sent."
-msgstr "Posé par « Tout renvoyer au site ». Toute valeur acceptée ou refusée par le site avant ce moment est renvoyée au prochain passage de chaque flux, comme si elle n'avait jamais été envoyée."
-
-#. module: magento_base
 #: model:res.groups,comment:magento_base.group_magento_manager
 msgid ""
 "Sets the Magento sites and their tables, sees the flows. Told when a flow of"
@@ -788,6 +780,14 @@ msgstr "Le site %(site)s répond : %(count)s vues magasin."
 #. odoo-python
 #: code:addons/magento_base/models/magento_backend.py:0
 msgid ""
+"The site announced %(total)s: the reading is incomplete, no product was "
+"archived. Read the products of the site again."
+msgstr "Le site en annonçait %(total)s : la lecture est incomplète, aucun produit n'a été archivé. Relancer « Lire les produits du site »."
+
+#. module: magento_base
+#. odoo-python
+#: code:addons/magento_base/models/magento_backend.py:0
+msgid ""
 "The technical user %(user)s already works for another active Magento site: "
 "give each site its own technical user, or archive the other site."
 msgstr "L'utilisateur technique %(user)s travaille déjà pour un autre site Magento actif : donner à chaque site son propre utilisateur technique, ou archiver l'autre site."
@@ -872,6 +872,14 @@ msgstr "Quand le site les a acceptées."
 #: model:ir.model.fields,help:magento_base.field_magento_sent_value__refused_at
 msgid "When the site refused them."
 msgstr "Quand le site les a refusées."
+
+#. module: magento_base
+#: model:ir.model.fields,help:magento_base.field_magento_backend__resend_all_from
+msgid ""
+"When « Resend everything to the site » was pressed for the last time. Every "
+"value accepted or refused by the site before this press is sent again at the"
+" next pass of each flow, as if it had never been sent."
+msgstr "Dernier appui sur « Tout renvoyer au site ». Toute valeur acceptée ou refusée par le site avant cet appui est renvoyée au prochain passage de chaque flux, comme si elle n'avait jamais été envoyée."
 
 #. module: magento_base
 #: model:ir.model.fields,help:magento_base.field_magento_sent_value__key

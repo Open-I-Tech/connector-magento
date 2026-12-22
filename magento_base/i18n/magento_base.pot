@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0-20261112\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-22 13:31+0000\n"
-"PO-Revision-Date: 2026-12-22 13:31+0000\n"
+"POT-Creation-Date: 2026-12-22 14:01+0000\n"
+"PO-Revision-Date: 2026-12-22 14:01+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -647,14 +647,6 @@ msgid "Server Env Defaults"
 msgstr ""
 
 #. module: magento_base
-#: model:ir.model.fields,help:magento_base.field_magento_backend__resend_all_from
-msgid ""
-"Set by « Resend everything to the site ». Every value accepted or refused by"
-" the site before this moment is sent again at the next pass of each flow, as"
-" if it had never been sent."
-msgstr ""
-
-#. module: magento_base
 #: model:res.groups,comment:magento_base.group_magento_manager
 msgid ""
 "Sets the Magento sites and their tables, sees the flows. Told when a flow of"
@@ -787,6 +779,14 @@ msgstr ""
 #. odoo-python
 #: code:addons/magento_base/models/magento_backend.py:0
 msgid ""
+"The site announced %(total)s: the reading is incomplete, no product was "
+"archived. Read the products of the site again."
+msgstr ""
+
+#. module: magento_base
+#. odoo-python
+#: code:addons/magento_base/models/magento_backend.py:0
+msgid ""
 "The technical user %(user)s already works for another active Magento site: "
 "give each site its own technical user, or archive the other site."
 msgstr ""
@@ -870,6 +870,14 @@ msgstr ""
 #. module: magento_base
 #: model:ir.model.fields,help:magento_base.field_magento_sent_value__refused_at
 msgid "When the site refused them."
+msgstr ""
+
+#. module: magento_base
+#: model:ir.model.fields,help:magento_base.field_magento_backend__resend_all_from
+msgid ""
+"When « Resend everything to the site » was pressed for the last time. Every "
+"value accepted or refused by the site before this press is sent again at the"
+" next pass of each flow, as if it had never been sent."
 msgstr ""
 
 #. module: magento_base

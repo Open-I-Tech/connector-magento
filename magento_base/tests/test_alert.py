@@ -46,6 +46,22 @@ class TestAlert(MagentoCase):
         self.assertEqual(cursor.call_count, 1)
         self.assertEqual(len(self._alerts()), 1)
 
+    def test_the_alert_is_not_written_by_the_cursor_of_the_pass(self):
+        """The cursor of the pass may be rolled back: the alert is posted by
+        another one."""
+        cursors = []
+        thread = type(self.backend)
+        original = thread.message_post
+
+        def spy(record, **kwargs):
+            cursors.append(record.env.cr)
+            return original(record, **kwargs)
+
+        with mock.patch.object(thread, "message_post", spy):
+            self.backend._magento_alert("Stock of the products", ["x"])
+        self.assertEqual(len(cursors), 1)
+        self.assertIsNot(cursors[0], self.env.cr)
+
     def test_the_alert_works_for_the_technical_user(self):
         robot = new_test_user(
             self.env, login="magento_robot2", groups="base.group_user"

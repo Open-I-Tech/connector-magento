@@ -1,6 +1,8 @@
 # pylint: disable=protected-access
 """Products of the site: read from the site, linked by their reference."""
 
+from unittest import mock
+
 from odoo.exceptions import UserError
 from odoo.tests import tagged
 
@@ -146,3 +148,45 @@ class TestSiteProduct(MagentoCase):
         message = action["params"]["message"]
         self.assertIn("2", message)
         self.assertIn("NOPE", message)
+
+    # -- relecture 1 ------------------------------------------------------------
+
+    def test_m6_the_pages_are_read_in_a_fixed_order(self):
+        with fake_site(page([], 0)) as site:
+            self.backend.action_magento_read_site_products()
+        params = site.calls[0]["params"]
+        self.assertEqual(params["searchCriteria[sortOrders][0][field]"], "entity_id")
+        self.assertEqual(params["searchCriteria[sortOrders][0][direction]"], "ASC")
+
+    def test_m6_a_product_read_twice_makes_one_row(self):
+        with fake_site(
+            page([item(1, "004383"), item(2, "005410")], 3),
+            page([item(2, "005410"), item(3, "OTHER")], 3),
+        ):
+            self.backend.with_context(
+                magento_page_size=2
+            ).action_magento_read_site_products()
+        self.assertEqual(
+            sorted(self._links().mapped("sku")), ["004383", "005410", "OTHER"]
+        )
+
+    def test_m6_an_incomplete_reading_archives_nothing(self):
+        with fake_site(page([item(1, "004383"), item(2, "005410")], 2)):
+            self.backend.action_magento_read_site_products()
+        # The site says 2 products, but a shift of the pages gives only one.
+        with fake_site(page([item(1, "004383")], 2), page([], 2)):
+            action = self.backend.with_context(
+                magento_page_size=1
+            ).action_magento_read_site_products()
+        self.assertEqual(len(self._links()), 2)
+        self.assertIn("2", action["params"]["message"])
+
+    def test_an_unchanged_product_is_not_written_again(self):
+        with fake_site(page([item(1, "004383")], 1)):
+            self.backend.action_magento_read_site_products()
+        link = self._links()
+        with mock.patch.object(
+            type(link), "write", autospec=True, side_effect=AssertionError
+        ):
+            with fake_site(page([item(1, "004383")], 1)):
+                self.backend.action_magento_read_site_products()

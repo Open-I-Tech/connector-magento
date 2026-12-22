@@ -103,9 +103,10 @@ class MagentoBackend(models.Model):
         string="Resend everything asked on",
         readonly=True,
         copy=False,
-        help="Set by « Resend everything to the site ». Every value accepted "
-        "or refused by the site before this moment is sent again at the next "
-        "pass of each flow, as if it had never been sent.",
+        help="When « Resend everything to the site » was pressed for the last "
+        "time. Every value accepted or refused by the site before this press "
+        "is sent again at the next pass of each flow, as if it had never been "
+        "sent.",
     )
     site_product_ids = fields.One2many(
         "magento.product", "backend_id", string="Products of the site"
@@ -516,11 +517,17 @@ class MagentoBackend(models.Model):
         return ("simple", "virtual")
 
     def _magento_read_site_product_pages(self):
-        """Every product of the site of the types read, page by page."""
+        """Every product of the site of the types read, page by page, in the
+        order of their identifier (a page without order may repeat or skip a
+        product), each reference once.
+
+        :return: (items, total announced by the site)
+        """
         self.ensure_one()
         size = self.env.context.get("magento_page_size") or PAGE_SIZE
-        items = []
+        items = {}
         current = 1
+        total = 0
         while True:
             answer = self._magento_call(
                 "GET",
@@ -531,6 +538,8 @@ class MagentoBackend(models.Model):
                         self._magento_site_product_types()
                     ),
                     "searchCriteria[filterGroups][0][filters][0][conditionType]": "in",
+                    "searchCriteria[sortOrders][0][field]": "entity_id",
+                    "searchCriteria[sortOrders][0][direction]": "ASC",
                     "searchCriteria[pageSize]": size,
                     "searchCriteria[currentPage]": current,
                     "fields": "items[id,sku,type_id,extension_attributes"
@@ -543,15 +552,20 @@ class MagentoBackend(models.Model):
                 for item in answer.get("items") or []
                 if isinstance(item, dict) and item.get("sku")
             ]
-            items += page
-            total = answer.get("total_count") or 0
+            for item in page:
+                items.setdefault(item["sku"], item)
+            total = max(total, answer.get("total_count") or 0)
             if not page or current * size >= total:
-                return items
+                return list(items.values()), total
             current += 1
 
-    def _magento_link_site_products(self, items):
+    def _magento_link_site_products(self, items, archive=True):
         """Create, update and archive the products of the site; return the
-        references that match no article."""
+        references that match no article.
+
+        :param archive: archive the products not read; False when the reading
+            is incomplete
+        """
         self.ensure_one()
         SiteProduct = self.env["magento.product"].sudo()
         skus = [item["sku"] for item in items]
@@ -570,7 +584,7 @@ class MagentoBackend(models.Model):
         }
         unmatched = []
         to_create = []
-        seen = SiteProduct
+        seen = set()
         for item in items:
             sku = item["sku"]
             found = articles.get(sku) or []
@@ -583,38 +597,59 @@ class MagentoBackend(models.Model):
             vals = {
                 "product_id": product.id,
                 "magento_id": item.get("id") or 0,
-                "type_id": item.get("type_id"),
+                "type_id": item.get("type_id") or False,
                 "stock_item_id": stock_item.get("item_id") or 0,
                 "active": True,
             }
             link = existing.get(sku)
             if link:
-                link.write(vals)
-                seen |= link
+                seen.add(link.id)
+                changed = {
+                    name: value
+                    for name, value in vals.items()
+                    if (link[name].id if name == "product_id" else link[name]) != value
+                }
+                if changed:
+                    link.write(changed)
             else:
                 to_create.append(dict(vals, backend_id=self.id, sku=sku))
         if to_create:
             SiteProduct.create(to_create)
-        (SiteProduct.browse([link.id for link in existing.values()]) - seen).filtered(
-            "active"
-        ).write({"active": False})
+        gone = SiteProduct.browse(
+            [
+                link.id
+                for link in existing.values()
+                if link.active and link.id not in seen
+            ]
+        )
+        if archive and gone:
+            gone.write({"active": False})
         return unmatched
 
     def action_magento_read_site_products(self):
         """Read the products of the site and link them to the articles of Odoo
-        by their reference. Nothing is written if the reading fails half way."""
+        by their reference. Nothing is written if the reading fails half way;
+        nothing is archived if it read fewer products than the site
+        announced."""
         messages = []
         for backend in self:
             try:
-                items = backend._magento_read_site_product_pages()
+                items, total = backend._magento_read_site_product_pages()
             except MagentoError as exc:
                 raise UserError(backend._magento_error_text(exc)) from exc
-            unmatched = backend._magento_link_site_products(items)
+            complete = len(items) >= total
+            unmatched = backend._magento_link_site_products(items, archive=complete)
             message = self.env._(
                 "%(count)s products read on the site %(site)s.",
                 count=len(items),
                 site=backend.name,
             )
+            if not complete:
+                message += " " + self.env._(
+                    "The site announced %(total)s: the reading is incomplete, no "
+                    "product was archived. Read the products of the site again.",
+                    total=total,
+                )
             if unmatched:
                 message += " " + self.env._(
                     "Without an article of the same reference in Odoo, nothing "
@@ -629,13 +664,16 @@ class MagentoBackend(models.Model):
     def _cron_magento_read_site_products(self):
         for backend in self.search([("location", "!=", False)]):
             try:
-                backend.action_magento_read_site_products()
-            except UserError as exc:
-                _logger.warning(
+                items, total = backend._magento_read_site_product_pages()
+            except MagentoError as exc:
+                # Said on the site: the products of the day before stay.
+                _logger.info(
                     "Magento site %s: products of the site not read: %s",
                     backend.id,
                     exc,
                 )
+                continue
+            backend._magento_link_site_products(items, archive=len(items) >= total)
 
     # --- Alerts of a pass (R-G5) --------------------------------------------
 
