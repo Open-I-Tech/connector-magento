@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="magento_backend_view_form" model="ir.ui.view">
+        <field name="model">magento.backend</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button
+                        name="action_test_connection"
+                        type="object"
+                        string="Test the connection to the site"
+                        help="Calls the site once, with the token of the server configuration, and tells whether it answers."
+                    />
+                    <button
+                        name="action_sync_store_views"
+                        type="object"
+                        string="Read the store views of the site"
+                        help="Adds the store views of the site that are missing here and updates their code and name. Nothing is removed."
+                    />
+                </header>
+                <sheet>
+                    <widget
+                        name="web_ribbon"
+                        title="Archived"
+                        bg_color="text-bg-danger"
+                        invisible="active"
+                    />
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" placeholder="Site name" />
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="tech_name" />
+                            <field
+                                name="location"
+                                placeholder="https://www.example.com"
+                            />
+                            <field name="token_configured" />
+                            <field name="active" invisible="1" />
+                        </group>
+                        <group>
+                            <field name="user_id" />
+                            <field name="timeout" />
+                            <field name="silence_delay" />
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Flows" name="flows">
+                            <field name="flow_ids">
+                                <list editable="bottom" create="0" delete="0">
+                                    <field name="name" />
+                                    <field name="monitor_silence" />
+                                    <field name="last_success_at" />
+                                    <field name="last_failure_at" />
+                                    <field name="last_failure_message" />
+                                    <field name="silence_alert_at" optional="hide" />
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Store views" name="store_views">
+                            <field name="store_view_ids">
+                                <list editable="bottom">
+                                    <field name="magento_id" />
+                                    <field name="code" />
+                                    <field name="name" />
+                                    <field name="active" widget="boolean_toggle" />
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter />
+            </form>
+        </field>
+    </record>
+
+    <record id="magento_backend_view_list" model="ir.ui.view">
+        <field name="model">magento.backend</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name" />
+                <field name="location" />
+            </list>
+        </field>
+    </record>
+
+    <record id="magento_backend_action" model="ir.actions.act_window">
+        <field name="name">Magento sites</field>
+        <field name="res_model">magento.backend</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <record id="magento_flow_view_list" model="ir.ui.view">
+        <field name="model">magento.flow</field>
+        <field name="arch" type="xml">
+            <list create="0" delete="0">
+                <field name="backend_id" />
+                <field name="name" />
+                <field name="last_success_at" />
+                <field name="last_failure_at" />
+                <field name="last_failure_message" />
+                <field name="monitor_silence" />
+            </list>
+        </field>
+    </record>
+
+    <record id="magento_flow_action" model="ir.actions.act_window">
+        <field name="name">Flows</field>
+        <field name="res_model">magento.flow</field>
+        <field name="view_mode">list</field>
+    </record>
+</odoo>

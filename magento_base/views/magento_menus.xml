@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <menuitem
+        id="menu_magento_root"
+        name="Magento"
+        groups="group_magento_manager"
+        web_icon="magento_base,static/description/icon.png"
+        sequence="90"
+    />
+    <menuitem
+        id="menu_magento_config"
+        name="Configuration"
+        parent="menu_magento_root"
+        sequence="90"
+    />
+    <menuitem
+        id="menu_magento_backend"
+        action="magento_backend_action"
+        parent="menu_magento_config"
+        sequence="10"
+    />
+    <menuitem
+        id="menu_magento_flow"
+        action="magento_flow_action"
+        parent="menu_magento_root"
+        sequence="10"
+    />
+</odoo>

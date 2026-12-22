@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo noupdate="1">
+    <record id="ir_cron_magento_silence" model="ir.cron">
+        <field name="name">Magento: alert on silent flows</field>
+        <field name="model_id" ref="model_magento_backend" />
+        <field name="state">code</field>
+        <field name="code">model._cron_check_silence()</field>
+        <field name="interval_number">15</field>
+        <field name="interval_type">minutes</field>
+        <field name="active" eval="True" />
+    </record>
+</odoo>

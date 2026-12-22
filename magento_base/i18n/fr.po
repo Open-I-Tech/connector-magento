@@ -1,0 +1,616 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* magento_base
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0-20261112\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-22 11:10+0000\n"
+"PO-Revision-Date: 2026-12-22 11:10+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Language: fr\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#. module: magento_base
+#: model:ir.model.constraint,message:magento_base.constraint_magento_flow_alert_flow_uniq
+msgid "A flow has one silence alert row only."
+msgstr "Un flux n'a qu'une ligne d'alerte de silence."
+
+#. module: magento_base
+#: model:ir.model.constraint,message:magento_base.constraint_magento_flow_code_uniq
+msgid "A flow of a site exists only once."
+msgstr "Un flux d'un site n'existe qu'une fois."
+
+#. module: magento_base
+#: model:ir.model.constraint,message:magento_base.constraint_magento_store_view_magento_uniq
+msgid "A store view of a site is listed only once."
+msgstr "Une vue magasin d'un site n'est listée qu'une fois."
+
+#. module: magento_base
+#: model:ir.model.fields,field_description:magento_base.field_magento_backend__token
+msgid "Access token"
+msgstr "Jeton d'accès"
+
+#. module: magento_base
+#: model:ir.model.fields,help:magento_base.field_magento_backend__user_id
+msgid ""
+"Account under which Odoo works for this site: it receives the signals of the"
+" site and runs the tasks. Never a person. One active site per technical "
+"user."
+msgstr "Compte sous lequel Odoo travaille pour ce site : il reçoit les signaux du site et exécute les tâches. Jamais une personne. Un seul site actif par utilisateur technique."
+
+#. module: magento_base
+#: model:ir.model.fields,field_description:magento_base.field_magento_backend__message_needaction
+msgid "Action Needed"
+msgstr ""
+
+#. module: magento_base
+#: model:ir.model.fields,field_description:magento_base.field_magento_backend__active
+#: model:ir.model.fields,field_description:magento_base.field_magento_store_view__active
+msgid "Active"
+msgstr ""
+
+#. module: magento_base
+#: model:ir.model.fields,help:magento_base.field_magento_backend__location
+msgid ""
+"Address of the Magento site, for instance https://www.example.com. Empty: "
+"Odoo calls nothing on this site. A copy of the database is emptied of it."
+msgstr "Adresse du site Magento, par exemple https://www.example.com. Vide : Odoo n'appelle rien sur ce site. Une copie de la base en est vidée."
+
+#. module: magento_base
+#: model_terms:ir.ui.view,arch_db:magento_base.magento_backend_view_form
+msgid ""
+"Adds the store views of the site that are missing here and updates their "
+"code and name. Nothing is removed."
+msgstr "Ajoute les vues magasin du site qui manquent ici et met à jour leur code et leur nom. Rien n'est retiré."
+
+#. module: magento_base
+#: model:ir.model.fields,field_description:magento_base.field_magento_flow__alert_ids
+msgid "Alert"
+msgstr "Alerte"
+
+#. module: magento_base
+#: model:ir.model.fields,field_description:magento_base.field_magento_flow__monitor_silence
+msgid "Alert on silence"
+msgstr "Alerte de silence"
+
+#. module: magento_base
+#: model:ir.model.fields,field_description:magento_base.field_magento_flow_alert__alerted_at
+msgid "Alerted At"
+msgstr "Alerte envoyée le"
+
+#. module: magento_base
+#: model_terms:ir.ui.view,arch_db:magento_base.magento_backend_view_form
+msgid "Archived"
+msgstr ""
+
+#. module: magento_base
+#: model:ir.model.fields,field_description:magento_base.field_magento_backend__message_attachment_count
+msgid "Attachment Count"
+msgstr ""
+
+#. module: magento_base
+#: model_terms:ir.ui.view,arch_db:magento_base.magento_backend_view_form
+msgid ""
+"Calls the site once, with the token of the server configuration, and tells "
+"whether it answers."
+msgstr "Appelle le site une fois, avec le jeton de la configuration du serveur, et dit s'il répond."
+
+#. module: magento_base
+#: model:ir.model.fields,field_description:magento_base.field_magento_flow__code
+#: model:ir.model.fields,field_description:magento_base.field_magento_store_view__code
+msgid "Code"
+msgstr ""
+
+#. module: magento_base
+#: model:ir.model.fields,help:magento_base.field_magento_store_view__code
+msgid ""
+"Code of the store view in Magento; it is also in the address of the calls "
+"made for this view."
+msgstr "Code de la vue magasin dans Magento ; il figure aussi dans l'adresse des appels faits pour cette vue."
+
+#. module: magento_base
+#: model:ir.ui.menu,name:magento_base.menu_magento_config
+msgid "Configuration"
+msgstr "Configuration"
+
+#. module: magento_base
+#: model:ir.model.fields,field_description:magento_base.field_magento_backend__create_uid
+#: model:ir.model.fields,field_description:magento_base.field_magento_flow__create_uid
+#: model:ir.model.fields,field_description:magento_base.field_magento_flow_alert__create_uid
+#: model:ir.model.fields,field_description:magento_base.field_magento_store_view__create_uid
+msgid "Created by"
+msgstr ""
+
+#. module: magento_base
+#: model:ir.model.fields,field_description:magento_base.field_magento_backend__create_date
+#: model:ir.model.fields,field_description:magento_base.field_magento_flow__create_date
+#: model:ir.model.fields,field_description:magento_base.field_magento_flow_alert__create_date
+#: model:ir.model.fields,field_description:magento_base.field_magento_store_view__create_date
+msgid "Created on"
+msgstr ""
+
+#. module: magento_base
+#: model:ir.model.fields,help:magento_base.field_magento_flow__last_failure_at
+msgid ""
+"Date of the last pass of this flow that failed. A later success does not "
+"empty it."
+msgstr "Date du dernier passage de ce flux en échec. Un succès ultérieur ne l'efface pas."
+
+#. module: magento_base
+#: model:ir.model.fields,help:magento_base.field_magento_flow__silence_alert_at
+msgid ""
+"Date of the last silence alert. A new alert is sent only after a successful "
+"pass followed by a new silence."
+msgstr "Date de la dernière alerte de silence. Une nouvelle alerte ne part qu'après un passage réussi suivi d'un nouveau silence."
+
+#. module: magento_base
+#: model:ir.model.fields,field_description:magento_base.field_magento_backend__display_name
+#: model:ir.model.fields,field_description:magento_base.field_magento_flow__display_name
+#: model:ir.model.fields,field_description:magento_base.field_magento_flow_alert__display_name
+#: model:ir.model.fields,field_description:magento_base.field_magento_store_view__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: magento_base
+#: model:ir.model.fields,help:magento_base.field_magento_flow__last_success_at
+msgid ""
+"End of the last pass of this flow that went through. Written by the pass "
+"itself."
+msgstr "Fin du dernier passage de ce flux allé à son terme. Écrite par le passage lui-même."
+
+#. module: magento_base
+#: model:ir.model.fields,field_description:magento_base.field_magento_flow_alert__flow_id
+msgid "Flow"
+msgstr "Flux"
+
+#. module: magento_base
+#: model:ir.actions.act_window,name:magento_base.magento_flow_action
+#: model:ir.model.fields,field_description:magento_base.field_magento_backend__flow_ids
+#: model:ir.ui.menu,name:magento_base.menu_magento_flow
+#: model_terms:ir.ui.view,arch_db:magento_base.magento_backend_view_form
+msgid "Flows"
+msgstr "Flux"
+
+#. module: magento_base
+#: model:ir.model.fields,field_description:magento_base.field_magento_backend__message_follower_ids
+msgid "Followers"
+msgstr ""
+
+#. module: magento_base
+#: model:ir.model.fields,field_description:magento_base.field_magento_backend__message_partner_ids
+msgid "Followers (Partners)"
+msgstr ""
+
+#. module: magento_base
+#: model:ir.model.fields,field_description:magento_base.field_magento_backend__has_message
+msgid "Has Message"
+msgstr ""
+
+#. module: magento_base
+#: model:ir.model.fields,field_description:magento_base.field_magento_backend__id
+#: model:ir.model.fields,field_description:magento_base.field_magento_flow__id
+#: model:ir.model.fields,field_description:magento_base.field_magento_flow_alert__id
+#: model:ir.model.fields,field_description:magento_base.field_magento_store_view__id
+msgid "ID"
+msgstr ""
+
+#. module: magento_base
+#: model:ir.model.fields,field_description:magento_base.field_magento_store_view__magento_id
+msgid "Identifier on the site"
+msgstr "Identifiant sur le site"
+
+#. module: magento_base
+#: model:ir.model.fields,help:magento_base.field_magento_backend__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr ""
+
+#. module: magento_base
+#: model:ir.model.fields,help:magento_base.field_magento_backend__message_has_error
+msgid "If checked, some messages have a delivery error."
+msgstr ""
+
+#. module: magento_base
+#: model:ir.model.fields,field_description:magento_base.field_magento_backend__message_is_follower
+msgid "Is Follower"
+msgstr ""
+
+#. module: magento_base
+#: model:ir.model.fields,field_description:magento_base.field_magento_backend__write_uid
+#: model:ir.model.fields,field_description:magento_base.field_magento_flow__write_uid
+#: model:ir.model.fields,field_description:magento_base.field_magento_flow_alert__write_uid
+#: model:ir.model.fields,field_description:magento_base.field_magento_store_view__write_uid
+msgid "Last Updated by"
+msgstr ""
+
+#. module: magento_base
+#: model:ir.model.fields,field_description:magento_base.field_magento_backend__write_date
+#: model:ir.model.fields,field_description:magento_base.field_magento_flow__write_date
+#: model:ir.model.fields,field_description:magento_base.field_magento_flow_alert__write_date
+#: model:ir.model.fields,field_description:magento_base.field_magento_store_view__write_date
+msgid "Last Updated on"
+msgstr ""
+
+#. module: magento_base
+#: model:ir.model.fields,field_description:magento_base.field_magento_flow__last_failure_message
+msgid "Last error"
+msgstr "Dernière erreur"
+
+#. module: magento_base
+#. odoo-python
+#: code:addons/magento_base/models/magento_flow.py:0
+msgid "Last error on %(date)s UTC: %(error)s"
+msgstr "Dernière erreur le %(date)s UTC : %(error)s"
+
+#. module: magento_base
+#: model:ir.model.fields,field_description:magento_base.field_magento_flow__last_failure_at
+msgid "Last failure"
+msgstr "Dernier échec"
+
+#. module: magento_base
+#: model:ir.model.fields,field_description:magento_base.field_magento_flow__last_success_at
+msgid "Last successful pass"
+msgstr "Dernier passage réussi"
+
+#. module: magento_base
+#: model:ir.model.fields,help:magento_base.field_magento_backend__timeout
+msgid ""
+"Longest wait for an answer of the site to one call. Past it, the call is a "
+"passing failure and is tried again later."
+msgstr "Attente maximale de la réponse du site à un appel. Au-delà, l'appel est un échec passager et il est retenté plus tard."
+
+#. module: magento_base
+#: model:ir.ui.menu,name:magento_base.menu_magento_root
+msgid "Magento"
+msgstr "Magento"
+
+#. module: magento_base
+#: model:ir.model,name:magento_base.model_magento_flow
+msgid "Magento Flow"
+msgstr "Flux Magento"
+
+#. module: magento_base
+#: model:ir.model,name:magento_base.model_magento_flow_alert
+msgid "Magento Flow Silence Alert"
+msgstr "Alerte de silence d'un flux Magento"
+
+#. module: magento_base
+#: model:res.groups,name:magento_base.group_magento_manager
+msgid "Magento Manager"
+msgstr "Magento : administration"
+
+#. module: magento_base
+#: model:ir.model,name:magento_base.model_magento_backend
+msgid "Magento Site"
+msgstr "Site Magento"
+
+#. module: magento_base
+#: model:ir.model,name:magento_base.model_magento_store_view
+msgid "Magento Store View"
+msgstr "Vue magasin Magento"
+
+#. module: magento_base
+#: model:ir.actions.act_window,name:magento_base.magento_backend_action
+#: model:ir.ui.menu,name:magento_base.menu_magento_backend
+msgid "Magento sites"
+msgstr "Sites Magento"
+
+#. module: magento_base
+#: model:ir.actions.server,name:magento_base.ir_cron_magento_silence_ir_actions_server
+msgid "Magento: alert on silent flows"
+msgstr "Magento : alerte sur les flux silencieux"
+
+#. module: magento_base
+#: model:ir.model.fields,field_description:magento_base.field_magento_backend__message_has_error
+msgid "Message Delivery error"
+msgstr ""
+
+#. module: magento_base
+#: model:ir.model.fields,field_description:magento_base.field_magento_backend__message_ids
+msgid "Messages"
+msgstr ""
+
+#. module: magento_base
+#: model:ir.model.fields,field_description:magento_base.field_magento_backend__name
+#: model:ir.model.fields,field_description:magento_base.field_magento_flow__name
+#: model:ir.model.fields,field_description:magento_base.field_magento_store_view__name
+msgid "Name"
+msgstr ""
+
+#. module: magento_base
+#: model:ir.model.fields,help:magento_base.field_magento_flow__name
+msgid "Name of the flow, as it appears in the alerts."
+msgstr "Nom du flux, tel qu'il paraît dans les alertes."
+
+#. module: magento_base
+#: model:ir.model.fields,help:magento_base.field_magento_backend__name
+msgid ""
+"Name of the site, as the users know it. It names the site in the alerts and "
+"in the tasks."
+msgstr "Nom du site, tel que les utilisateurs le connaissent. Il nomme le site dans les alertes et les tâches."
+
+#. module: magento_base
+#: model:ir.model.fields,help:magento_base.field_magento_store_view__name
+msgid "Name of the store view on the site, read from it."
+msgstr "Nom de la vue magasin sur le site, lu sur celui-ci."
+
+#. module: magento_base
+#. odoo-python
+#: code:addons/magento_base/models/magento_flow.py:0
+msgid "No failure recorded."
+msgstr "Aucun échec enregistré."
+
+#. module: magento_base
+#. odoo-python
+#: code:addons/magento_base/models/magento_backend.py:0
+msgid ""
+"No successful pass for %(hours)s hours on the site %(site)s. Without it, no "
+"order arrives and no error either. Look at the last error of each flow below"
+" and at the tasks in failure."
+msgstr "Aucun passage réussi depuis %(hours)s heures sur le site %(site)s. Dans cet état, aucune commande n'arrive, et aucune erreur non plus. Regarder la dernière erreur de chaque flux ci-dessous et les tâches en échec."
+
+#. module: magento_base
+#: model:ir.model.fields,help:magento_base.field_magento_store_view__active
+msgid "Not ticked: the store view stays listed but is no longer used."
+msgstr "Non cochée : la vue magasin reste listée mais ne sert plus."
+
+#. module: magento_base
+#: model:ir.model.fields,field_description:magento_base.field_magento_backend__message_needaction_counter
+msgid "Number of Actions"
+msgstr ""
+
+#. module: magento_base
+#: model:ir.model.fields,field_description:magento_base.field_magento_backend__message_has_error_counter
+msgid "Number of errors"
+msgstr ""
+
+#. module: magento_base
+#: model:ir.model.fields,help:magento_base.field_magento_backend__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr ""
+
+#. module: magento_base
+#: model:ir.model.fields,help:magento_base.field_magento_backend__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr ""
+
+#. module: magento_base
+#: model:ir.model.fields,help:magento_base.field_magento_store_view__website_id
+msgid "Number of the Magento website the store view belongs to."
+msgstr "Numéro du site web Magento auquel appartient la vue magasin."
+
+#. module: magento_base
+#: model:ir.model.fields,help:magento_base.field_magento_store_view__magento_id
+msgid "Number of the store view in Magento (store_id)."
+msgstr "Numéro de la vue magasin dans Magento (store_id)."
+
+#. module: magento_base
+#. odoo-python
+#: code:addons/magento_base/models/magento_backend.py:0
+msgid ""
+"On the Magento site %(site)s, the wait for an answer must be more than 0 "
+"seconds, and the silence alert 0 hours or more."
+msgstr "Sur le site Magento %(site)s, l'attente d'une réponse doit dépasser 0 seconde, et l'alerte de silence valoir 0 heure ou plus."
+
+#. module: magento_base
+#: model:ir.model.fields,help:magento_base.field_magento_backend__token
+msgid ""
+"Read from the configuration of the server, never stored in the database. "
+"Empty: Odoo calls nothing on this site."
+msgstr "Lu dans la configuration du serveur, jamais enregistré dans la base. Vide : Odoo n'appelle rien sur ce site."
+
+#. module: magento_base
+#: model_terms:ir.ui.view,arch_db:magento_base.magento_backend_view_form
+msgid "Read the store views of the site"
+msgstr "Lire les vues magasin du site"
+
+#. module: magento_base
+#: model:ir.model.fields,field_description:magento_base.field_magento_backend__server_env_defaults
+msgid "Server Env Defaults"
+msgstr ""
+
+#. module: magento_base
+#: model:res.groups,comment:magento_base.group_magento_manager
+msgid ""
+"Sets the Magento sites and their tables, sees the flows. Told when a flow of"
+" a site has been silent too long."
+msgstr "Règle les sites Magento et leurs tables, voit les flux. Prévenu quand un flux d'un site reste silencieux trop longtemps."
+
+#. module: magento_base
+#: model:ir.model.fields,field_description:magento_base.field_magento_backend__silence_delay
+msgid "Silence alert after (hours)"
+msgstr "Alerte de silence après (heures)"
+
+#. module: magento_base
+#: model:ir.model.fields,field_description:magento_base.field_magento_flow__silence_alert_at
+msgid "Silence alert sent"
+msgstr "Alerte de silence envoyée"
+
+#. module: magento_base
+#: model:ir.model.fields,field_description:magento_base.field_magento_flow__backend_id
+#: model:ir.model.fields,field_description:magento_base.field_magento_store_view__backend_id
+msgid "Site"
+msgstr "Site"
+
+#. module: magento_base
+#: model:ir.model.fields,field_description:magento_base.field_magento_backend__location
+msgid "Site address"
+msgstr "Adresse du site"
+
+#. module: magento_base
+#: model_terms:ir.ui.view,arch_db:magento_base.magento_backend_view_form
+msgid "Site name"
+msgstr "Nom du site"
+
+#. module: magento_base
+#: model:ir.model.fields,field_description:magento_base.field_magento_backend__store_view_ids
+#: model_terms:ir.ui.view,arch_db:magento_base.magento_backend_view_form
+msgid "Store views"
+msgstr "Vues magasin"
+
+#. module: magento_base
+#: model:ir.model.fields,field_description:magento_base.field_magento_backend__tech_name
+msgid "Tech Name"
+msgstr ""
+
+#. module: magento_base
+#: model:ir.model.fields,help:magento_base.field_magento_flow__code
+msgid "Technical code of the flow, fixed by the module that runs it."
+msgstr "Code technique du flux, fixé par le module qui le fait tourner."
+
+#. module: magento_base
+#: model:ir.model.fields,field_description:magento_base.field_magento_backend__user_id
+msgid "Technical user"
+msgstr "Utilisateur technique"
+
+#. module: magento_base
+#: model:ir.model.fields,help:magento_base.field_magento_flow__monitor_silence
+msgid ""
+"Tell the managers when this flow has had no successful pass for the delay "
+"set on the site."
+msgstr "Prévenir l'administration Magento quand ce flux n'a eu aucun passage réussi pendant le délai réglé sur le site."
+
+#. module: magento_base
+#: model_terms:ir.ui.view,arch_db:magento_base.magento_backend_view_form
+msgid "Test the connection to the site"
+msgstr "Tester la connexion au site"
+
+#. module: magento_base
+#. odoo-python
+#: code:addons/magento_base/models/magento_backend.py:0
+msgid ""
+"The Magento site %(site)s did not answer as expected (%(error)s). Try again "
+"in a few minutes; if it lasts, tell the dev service."
+msgstr "Le site Magento %(site)s n'a pas répondu comme prévu (%(error)s). Réessayer dans quelques minutes ; si cela dure, prévenir le service dev."
+
+#. module: magento_base
+#. odoo-python
+#: code:addons/magento_base/models/magento_backend.py:0
+msgid ""
+"The Magento site %(site)s has no access token on this server: ask the "
+"administrator of the server to set the key token of the section "
+"[magento_backend.%(tech)s]."
+msgstr "Le site Magento %(site)s n'a pas de jeton d'accès sur ce serveur : demander à l'administrateur du serveur de renseigner la clé token de la section [magento_backend.%(tech)s]."
+
+#. module: magento_base
+#. odoo-python
+#: code:addons/magento_base/models/magento_backend.py:0
+msgid ""
+"The Magento site %(site)s has no address: fill in « Site address », then try"
+" again."
+msgstr "Le site Magento %(site)s n'a pas d'adresse : remplir « Adresse du site », puis réessayer."
+
+#. module: magento_base
+#. odoo-python
+#: code:addons/magento_base/models/magento_backend.py:0
+msgid ""
+"The Magento site %(site)s refuses the access token (HTTP %(status)s): ask "
+"the Magento team to check the integration, and the administrator of the "
+"server to check the token."
+msgstr "Le site Magento %(site)s refuse le jeton d'accès (HTTP %(status)s) : demander à l'équipe Magento de vérifier l'intégration, et à l'administrateur du serveur de vérifier le jeton."
+
+#. module: magento_base
+#. odoo-python
+#: code:addons/magento_base/models/magento_backend.py:0
+msgid ""
+"The access token of a Magento site is set in the configuration file of the "
+"server, not in Odoo. Ask the administrator of the server."
+msgstr "Le jeton d'accès d'un site Magento se règle dans le fichier de configuration du serveur, pas dans Odoo. Demander à l'administrateur du serveur."
+
+#. module: magento_base
+#. odoo-python
+#: code:addons/magento_base/models/magento_backend.py:0
+msgid ""
+"The address of the Magento site %(site)s must start with https://: the token"
+" would otherwise travel in clear."
+msgstr "L'adresse du site Magento %(site)s doit commencer par https:// : sinon le jeton circulerait en clair."
+
+#. module: magento_base
+#. odoo-python
+#: code:addons/magento_base/models/magento_backend.py:0
+msgid "The site %(site)s answers: %(count)s store views."
+msgstr "Le site %(site)s répond : %(count)s vues magasin."
+
+#. module: magento_base
+#. odoo-python
+#: code:addons/magento_base/models/magento_backend.py:0
+msgid ""
+"The technical user %(user)s already works for another active Magento site: "
+"give each site its own technical user, or archive the other site."
+msgstr "L'utilisateur technique %(user)s travaille déjà pour un autre site Magento actif : donner à chaque site son propre utilisateur technique, ou archiver l'autre site."
+
+#. module: magento_base
+#. odoo-python
+#: code:addons/magento_base/models/magento_backend.py:0
+msgid ""
+"This database is a neutralized copy: it calls no Magento site. Nothing to do"
+" on a copy."
+msgstr "Cette base est une copie neutralisée : elle n'appelle aucun site Magento. Rien à faire sur une copie."
+
+#. module: magento_base
+#: model:ir.model.fields,help:magento_base.field_magento_backend__token_configured
+msgid ""
+"Ticked when the configuration of the server gives an access token for this "
+"site (section [magento_backend.<technical name>], key token). The token "
+"itself is never shown. Not ticked: Odoo calls nothing on this site; ask the "
+"administrator of the server."
+msgstr "Cochée quand la configuration du serveur donne un jeton d'accès pour ce site (section [magento_backend.<nom technique>], clé token). Le jeton lui-même n'est jamais affiché. Non cochée : Odoo n'appelle rien sur ce site ; demander à l'administrateur du serveur."
+
+#. module: magento_base
+#: model:ir.model.fields,field_description:magento_base.field_magento_backend__token_configured
+msgid "Token set on the server"
+msgstr "Jeton réglé sur le serveur"
+
+#. module: magento_base
+#: model:ir.model.fields,help:magento_base.field_magento_backend__tech_name
+msgid "Unique name for technical purposes. Eg: server env keys."
+msgstr ""
+
+#. module: magento_base
+#: model:ir.model.fields,field_description:magento_base.field_magento_backend__timeout
+msgid "Wait for an answer (seconds)"
+msgstr "Attente d'une réponse (secondes)"
+
+#. module: magento_base
+#: model:ir.model.fields,field_description:magento_base.field_magento_store_view__website_id
+msgid "Website identifier"
+msgstr "Identifiant du site web Magento"
+
+#. module: magento_base
+#: model:ir.model.fields,help:magento_base.field_magento_flow__last_failure_message
+msgid "What the last failed pass met, as the site or Odoo said it."
+msgstr "Ce qu'a rencontré le dernier passage en échec, tel que le site ou Odoo l'a dit."
+
+#. module: magento_base
+#: model:ir.model.fields,help:magento_base.field_magento_backend__silence_delay
+msgid ""
+"When a watched flow has had no successful pass for this number of hours, the"
+" managers of Magento are told, once per outage. 0: no alert."
+msgstr "Quand un flux surveillé n'a eu aucun passage réussi depuis ce nombre d'heures, l'administration Magento est prévenue, une fois par panne. 0 : aucune alerte."
+
+#. module: magento_base
+#: model:ir.model.fields,field_description:magento_base.field_magento_backend__x_token_env_is_editable
+msgid "X Token Env Is Editable"
+msgstr ""
+
+#. module: magento_base
+#: model_terms:ir.ui.view,arch_db:magento_base.magento_backend_view_form
+msgid "https://www.example.com"
+msgstr ""
+
+#. module: magento_base
+#. odoo-python
+#: code:addons/magento_base/models/magento_flow.py:0
+msgid "last success on %(date)s UTC"
+msgstr "dernier succès le %(date)s UTC"
+
+#. module: magento_base
+#. odoo-python
+#: code:addons/magento_base/models/magento_flow.py:0
+msgid "never successful"
+msgstr "jamais réussi"

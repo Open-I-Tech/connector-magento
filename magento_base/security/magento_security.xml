@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="group_magento_manager" model="res.groups">
+        <field name="name">Magento Manager</field>
+        <field name="implied_ids" eval="[(4, ref('base.group_user'))]" />
+        <field
+            name="comment"
+        >Sets the Magento sites and their tables, sees the flows. Told when a flow of a site has been silent too long.</field>
+    </record>
+</odoo>

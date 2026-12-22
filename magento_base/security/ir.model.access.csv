@@ -1,0 +1,5 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_magento_backend_manager,magento.backend manager,model_magento_backend,group_magento_manager,1,1,1,1
+access_magento_store_view_manager,magento.store.view manager,model_magento_store_view,group_magento_manager,1,1,1,1
+access_magento_flow_manager,magento.flow manager,model_magento_flow,group_magento_manager,1,1,0,0
+access_magento_flow_alert_manager,magento.flow.alert manager,model_magento_flow_alert,group_magento_manager,1,0,0,0
