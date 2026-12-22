@@ -9,4 +9,17 @@
         <field name="interval_type">minutes</field>
         <field name="active" eval="True" />
     </record>
+    <record id="ir_cron_magento_read_site_products" model="ir.cron">
+        <field name="name">Magento: read the products of the sites</field>
+        <field name="model_id" ref="model_magento_backend" />
+        <field name="state">code</field>
+        <field name="code">model._cron_magento_read_site_products()</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">days</field>
+        <field
+            name="nextcall"
+            eval="(DateTime.now() + timedelta(days=1)).strftime('%Y-%m-%d 02:30:00')"
+        />
+        <field name="active" eval="True" />
+    </record>
 </odoo>

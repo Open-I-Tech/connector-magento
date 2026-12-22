@@ -3,3 +3,5 @@ access_magento_backend_manager,magento.backend manager,model_magento_backend,gro
 access_magento_store_view_manager,magento.store.view manager,model_magento_store_view,group_magento_manager,1,1,1,1
 access_magento_flow_manager,magento.flow manager,model_magento_flow,group_magento_manager,1,1,0,0
 access_magento_flow_alert_manager,magento.flow.alert manager,model_magento_flow_alert,group_magento_manager,1,0,0,0
+access_magento_product_manager,magento.product manager,model_magento_product,group_magento_manager,1,1,1,1
+access_magento_sent_value_manager,magento.sent.value manager,model_magento_sent_value,group_magento_manager,1,0,0,0

@@ -17,6 +17,21 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 
 #. module: magento_base
+#. odoo-python
+#: code:addons/magento_base/models/magento_backend.py:0
+msgid "%(count)s products read on the site %(site)s."
+msgstr "%(count)s produits lus sur le site %(site)s."
+
+#. module: magento_base
+#. odoo-python
+#: code:addons/magento_base/models/magento_backend.py:0
+msgid ""
+"%(flow)s: the site %(site)s refused what follows. Correct the data in Odoo "
+"or on the site; the value is sent again when it changes, or with « Resend "
+"everything to the site »."
+msgstr "%(flow)s : le site %(site)s a refusé ce qui suit. Corriger la donnée dans Odoo ou sur le site ; la valeur repart quand elle change, ou par « Tout renvoyer au site »."
+
+#. module: magento_base
 #: model:ir.model.constraint,message:magento_base.constraint_magento_flow_alert_flow_uniq
 msgid "A flow has one silence alert row only."
 msgstr "Un flux n'a qu'une ligne d'alerte de silence."
@@ -27,9 +42,29 @@ msgid "A flow of a site exists only once."
 msgstr "Un flux d'un site n'existe qu'une fois."
 
 #. module: magento_base
+#: model:ir.model.constraint,message:magento_base.constraint_magento_product_sku_uniq
+msgid "A reference of a site is listed only once."
+msgstr "Une référence d'un site n'est listée qu'une fois."
+
+#. module: magento_base
 #: model:ir.model.constraint,message:magento_base.constraint_magento_store_view_magento_uniq
 msgid "A store view of a site is listed only once."
 msgstr "Une vue magasin d'un site n'est listée qu'une fois."
+
+#. module: magento_base
+#: model:ir.model.constraint,message:magento_base.constraint_magento_sent_value_record_key_uniq
+msgid "A value of a record is kept once per site."
+msgstr "Une valeur d'un enregistrement n'est gardée qu'une fois par site."
+
+#. module: magento_base
+#: model:ir.model.fields,field_description:magento_base.field_magento_sent_value__accepted_at
+msgid "Accepted At"
+msgstr "Acceptée le"
+
+#. module: magento_base
+#: model:ir.model.fields,field_description:magento_base.field_magento_sent_value__accepted_values
+msgid "Accepted Values"
+msgstr "Valeurs acceptées"
 
 #. module: magento_base
 #: model:ir.model.fields,field_description:magento_base.field_magento_backend__token
@@ -51,6 +86,7 @@ msgstr ""
 
 #. module: magento_base
 #: model:ir.model.fields,field_description:magento_base.field_magento_backend__active
+#: model:ir.model.fields,field_description:magento_base.field_magento_product__active
 #: model:ir.model.fields,field_description:magento_base.field_magento_store_view__active
 msgid "Active"
 msgstr ""
@@ -90,6 +126,34 @@ msgid "Archived"
 msgstr ""
 
 #. module: magento_base
+#: model:ir.model.fields,field_description:magento_base.field_magento_product__product_id
+msgid "Article"
+msgstr "Article"
+
+#. module: magento_base
+#: model:ir.model.fields,help:magento_base.field_magento_product__product_id
+msgid ""
+"Article of Odoo whose reference is exactly the one of the site. Empty: no "
+"article has this reference, or two articles have it; Odoo sends nothing for "
+"this product. Found again at each reading of the products of the site."
+msgstr "Article d'Odoo dont la référence est exactement celle du site. Vide : aucun article n'a cette référence, ou deux articles l'ont ; Odoo n'envoie rien pour ce produit. Recherché de nouveau à chaque lecture des produits du site."
+
+#. module: magento_base
+#: model_terms:ir.ui.view,arch_db:magento_base.magento_backend_view_form
+msgid ""
+"At the next pass of each flow (within 15 minutes), sends again every value "
+"to the site, as if it had never been sent."
+msgstr "Au prochain passage de chaque flux (dans les 15 minutes), renvoie au site toutes les valeurs, comme si elles n'avaient jamais été envoyées."
+
+#. module: magento_base
+#: model_terms:ir.ui.view,arch_db:magento_base.magento_backend_view_form
+msgid ""
+"At the next pass of each flow, every value is sent again to the site, "
+"accepted or not. Use it after a switchover, a change of the delays, or a "
+"doubt on the data of the site. Continue?"
+msgstr "Au prochain passage de chaque flux, toutes les valeurs repartent vers le site, acceptées ou non. À utiliser après une bascule, un changement des délais ou un doute sur les données du site. Continuer ?"
+
+#. module: magento_base
 #: model:ir.model.fields,field_description:magento_base.field_magento_backend__message_attachment_count
 msgid "Attachment Count"
 msgstr ""
@@ -123,6 +187,8 @@ msgstr "Configuration"
 #: model:ir.model.fields,field_description:magento_base.field_magento_backend__create_uid
 #: model:ir.model.fields,field_description:magento_base.field_magento_flow__create_uid
 #: model:ir.model.fields,field_description:magento_base.field_magento_flow_alert__create_uid
+#: model:ir.model.fields,field_description:magento_base.field_magento_product__create_uid
+#: model:ir.model.fields,field_description:magento_base.field_magento_sent_value__create_uid
 #: model:ir.model.fields,field_description:magento_base.field_magento_store_view__create_uid
 msgid "Created by"
 msgstr ""
@@ -131,6 +197,8 @@ msgstr ""
 #: model:ir.model.fields,field_description:magento_base.field_magento_backend__create_date
 #: model:ir.model.fields,field_description:magento_base.field_magento_flow__create_date
 #: model:ir.model.fields,field_description:magento_base.field_magento_flow_alert__create_date
+#: model:ir.model.fields,field_description:magento_base.field_magento_product__create_date
+#: model:ir.model.fields,field_description:magento_base.field_magento_sent_value__create_date
 #: model:ir.model.fields,field_description:magento_base.field_magento_store_view__create_date
 msgid "Created on"
 msgstr ""
@@ -153,6 +221,8 @@ msgstr "Date de la dernière alerte de silence. Une nouvelle alerte ne part qu'a
 #: model:ir.model.fields,field_description:magento_base.field_magento_backend__display_name
 #: model:ir.model.fields,field_description:magento_base.field_magento_flow__display_name
 #: model:ir.model.fields,field_description:magento_base.field_magento_flow_alert__display_name
+#: model:ir.model.fields,field_description:magento_base.field_magento_product__display_name
+#: model:ir.model.fields,field_description:magento_base.field_magento_sent_value__display_name
 #: model:ir.model.fields,field_description:magento_base.field_magento_store_view__display_name
 msgid "Display Name"
 msgstr ""
@@ -163,6 +233,14 @@ msgid ""
 "End of the last pass of this flow that went through. Written by the pass "
 "itself."
 msgstr "Fin du dernier passage de ce flux allé à son terme. Écrite par le passage lui-même."
+
+#. module: magento_base
+#. odoo-python
+#: code:addons/magento_base/models/magento_backend.py:0
+msgid ""
+"Everything will be sent again to the site at the next pass of each flow "
+"(within 15 minutes)."
+msgstr "Tout sera renvoyé au site au prochain passage de chaque flux (dans les 15 minutes)."
 
 #. module: magento_base
 #: model:ir.model.fields,field_description:magento_base.field_magento_flow_alert__flow_id
@@ -196,11 +274,14 @@ msgstr ""
 #: model:ir.model.fields,field_description:magento_base.field_magento_backend__id
 #: model:ir.model.fields,field_description:magento_base.field_magento_flow__id
 #: model:ir.model.fields,field_description:magento_base.field_magento_flow_alert__id
+#: model:ir.model.fields,field_description:magento_base.field_magento_product__id
+#: model:ir.model.fields,field_description:magento_base.field_magento_sent_value__id
 #: model:ir.model.fields,field_description:magento_base.field_magento_store_view__id
 msgid "ID"
 msgstr ""
 
 #. module: magento_base
+#: model:ir.model.fields,field_description:magento_base.field_magento_product__magento_id
 #: model:ir.model.fields,field_description:magento_base.field_magento_store_view__magento_id
 msgid "Identifier on the site"
 msgstr "Identifiant sur le site"
@@ -221,9 +302,16 @@ msgid "Is Follower"
 msgstr ""
 
 #. module: magento_base
+#: model:ir.model.fields,field_description:magento_base.field_magento_sent_value__key
+msgid "Key"
+msgstr "Clé"
+
+#. module: magento_base
 #: model:ir.model.fields,field_description:magento_base.field_magento_backend__write_uid
 #: model:ir.model.fields,field_description:magento_base.field_magento_flow__write_uid
 #: model:ir.model.fields,field_description:magento_base.field_magento_flow_alert__write_uid
+#: model:ir.model.fields,field_description:magento_base.field_magento_product__write_uid
+#: model:ir.model.fields,field_description:magento_base.field_magento_sent_value__write_uid
 #: model:ir.model.fields,field_description:magento_base.field_magento_store_view__write_uid
 msgid "Last Updated by"
 msgstr ""
@@ -232,6 +320,8 @@ msgstr ""
 #: model:ir.model.fields,field_description:magento_base.field_magento_backend__write_date
 #: model:ir.model.fields,field_description:magento_base.field_magento_flow__write_date
 #: model:ir.model.fields,field_description:magento_base.field_magento_flow_alert__write_date
+#: model:ir.model.fields,field_description:magento_base.field_magento_product__write_date
+#: model:ir.model.fields,field_description:magento_base.field_magento_sent_value__write_date
 #: model:ir.model.fields,field_description:magento_base.field_magento_store_view__write_date
 msgid "Last Updated on"
 msgstr ""
@@ -256,6 +346,19 @@ msgstr "Dernier échec"
 #: model:ir.model.fields,field_description:magento_base.field_magento_flow__last_success_at
 msgid "Last successful pass"
 msgstr "Dernier passage réussi"
+
+#. module: magento_base
+#: model:ir.model.fields,help:magento_base.field_magento_sent_value__accepted_values
+msgid "Last values the site accepted, as they were sent."
+msgstr "Dernières valeurs acceptées par le site, telles qu'elles ont été envoyées."
+
+#. module: magento_base
+#: model_terms:ir.ui.view,arch_db:magento_base.magento_backend_view_form
+msgid ""
+"Lists the products of the site that carry a stock (simple and virtual) and "
+"links each one to the article of Odoo of exactly the same reference. Done "
+"every night as well."
+msgstr "Liste les produits du site qui portent un stock (simples et virtuels) et relie chacun à l'article d'Odoo de même référence exacte. Fait aussi chaque nuit."
 
 #. module: magento_base
 #: model:ir.model.fields,help:magento_base.field_magento_backend__timeout
@@ -285,6 +388,16 @@ msgid "Magento Manager"
 msgstr "Magento : administration"
 
 #. module: magento_base
+#: model:ir.model,name:magento_base.model_magento_product
+msgid "Magento Product"
+msgstr "Produit Magento"
+
+#. module: magento_base
+#: model:ir.model,name:magento_base.model_magento_sent_value
+msgid "Magento Sent Value"
+msgstr "Valeur envoyée à Magento"
+
+#. module: magento_base
 #: model:ir.model,name:magento_base.model_magento_backend
 msgid "Magento Site"
 msgstr "Site Magento"
@@ -306,6 +419,11 @@ msgid "Magento: alert on silent flows"
 msgstr "Magento : alerte sur les flux silencieux"
 
 #. module: magento_base
+#: model:ir.actions.server,name:magento_base.ir_cron_magento_read_site_products_ir_actions_server
+msgid "Magento: read the products of the sites"
+msgstr "Magento : lire les produits des sites"
+
+#. module: magento_base
 #: model:ir.model.fields,field_description:magento_base.field_magento_backend__message_has_error
 msgid "Message Delivery error"
 msgstr ""
@@ -314,6 +432,11 @@ msgstr ""
 #: model:ir.model.fields,field_description:magento_base.field_magento_backend__message_ids
 msgid "Messages"
 msgstr ""
+
+#. module: magento_base
+#: model:ir.model.fields,field_description:magento_base.field_magento_sent_value__res_model
+msgid "Model"
+msgstr "Modèle"
 
 #. module: magento_base
 #: model:ir.model.fields,field_description:magento_base.field_magento_backend__name
@@ -346,6 +469,16 @@ msgid "No failure recorded."
 msgstr "Aucun échec enregistré."
 
 #. module: magento_base
+#: model_terms:ir.ui.view,arch_db:magento_base.magento_product_view_search
+msgid "No longer on the site"
+msgstr "Plus sur le site"
+
+#. module: magento_base
+#: model_terms:ir.actions.act_window,help:magento_base.magento_product_action
+msgid "No product read yet"
+msgstr "Aucun produit lu pour l'instant"
+
+#. module: magento_base
 #. odoo-python
 #: code:addons/magento_base/models/magento_backend.py:0
 msgid ""
@@ -353,6 +486,13 @@ msgid ""
 "order arrives and no error either. Look at the last error of each flow below"
 " and at the tasks in failure."
 msgstr "Aucun passage réussi depuis %(hours)s heures sur le site %(site)s. Dans cet état, aucune commande n'arrive, et aucune erreur non plus. Regarder la dernière erreur de chaque flux ci-dessous et les tâches en échec."
+
+#. module: magento_base
+#: model:ir.model.fields,help:magento_base.field_magento_product__active
+msgid ""
+"Not ticked: the product was not found on the site at the last reading; Odoo "
+"sends nothing for it."
+msgstr "Non coché : le produit n'a pas été trouvé sur le site à la dernière lecture ; Odoo n'envoie rien pour lui."
 
 #. module: magento_base
 #: model:ir.model.fields,help:magento_base.field_magento_store_view__active
@@ -385,9 +525,35 @@ msgid "Number of the Magento website the store view belongs to."
 msgstr "Numéro du site web Magento auquel appartient la vue magasin."
 
 #. module: magento_base
+#: model:ir.model.fields,help:magento_base.field_magento_product__magento_id
+msgid "Number of the product in Magento."
+msgstr "Numéro du produit dans Magento."
+
+#. module: magento_base
+#: model:ir.model.fields,help:magento_base.field_magento_product__stock_item_id
+msgid ""
+"Number of the stock line of the product in Magento, needed to write its "
+"stock. Empty: Odoo reads it from the site before writing."
+msgstr "Numéro de la ligne de stock du produit dans Magento, nécessaire pour écrire son stock. Vide : Odoo le lit sur le site avant d'écrire."
+
+#. module: magento_base
 #: model:ir.model.fields,help:magento_base.field_magento_store_view__magento_id
 msgid "Number of the store view in Magento (store_id)."
 msgstr "Numéro de la vue magasin dans Magento (store_id)."
+
+#. module: magento_base
+#: model:ir.model.fields,help:magento_base.field_magento_backend__resend_all_count
+msgid ""
+"Number of times « Resend everything to the site » was pressed. A value "
+"recorded before the last press is sent again."
+msgstr "Nombre d'appuis sur « Tout renvoyer au site ». Une valeur enregistrée avant le dernier appui est renvoyée."
+
+#. module: magento_base
+#: model:ir.model.fields,help:magento_base.field_magento_sent_value__resend_count
+msgid ""
+"Number of « Resend everything » of the site when the value was recorded. "
+"Lower than the one of the site: the value is sent again."
+msgstr "Nombre de « Tout renvoyer » du site au moment où la valeur a été enregistrée. Inférieur à celui du site : la valeur est renvoyée."
 
 #. module: magento_base
 #. odoo-python
@@ -398,6 +564,18 @@ msgid ""
 msgstr "Sur le site Magento %(site)s, l'attente d'une réponse doit dépasser 0 seconde, et l'alerte de silence valoir 0 heure ou plus."
 
 #. module: magento_base
+#: model_terms:ir.actions.act_window,help:magento_base.magento_product_action
+msgid "On the Magento site, press « Read the products of the site »."
+msgstr "Sur le site Magento, cliquer sur « Lire les produits du site »."
+
+#. module: magento_base
+#: model:ir.actions.act_window,name:magento_base.magento_product_action
+#: model:ir.model.fields,field_description:magento_base.field_magento_backend__site_product_ids
+#: model:ir.ui.menu,name:magento_base.menu_magento_product
+msgid "Products of the site"
+msgstr "Produits du site"
+
+#. module: magento_base
 #: model:ir.model.fields,help:magento_base.field_magento_backend__token
 msgid ""
 "Read from the configuration of the server, never stored in the database. "
@@ -406,13 +584,76 @@ msgstr "Lu dans la configuration du serveur, jamais enregistré dans la base. Vi
 
 #. module: magento_base
 #: model_terms:ir.ui.view,arch_db:magento_base.magento_backend_view_form
+msgid "Read the products of the site"
+msgstr "Lire les produits du site"
+
+#. module: magento_base
+#: model_terms:ir.ui.view,arch_db:magento_base.magento_backend_view_form
 msgid "Read the store views of the site"
 msgstr "Lire les vues magasin du site"
+
+#. module: magento_base
+#: model:ir.model.fields,field_description:magento_base.field_magento_sent_value__res_id
+msgid "Record"
+msgstr "Enregistrement"
+
+#. module: magento_base
+#: model:ir.model.fields,help:magento_base.field_magento_product__sku
+msgid "Reference (SKU) of the product on the site, as read from it."
+msgstr "Référence (SKU) du produit sur le site, telle que lue sur le site."
+
+#. module: magento_base
+#: model:ir.model.fields,field_description:magento_base.field_magento_product__sku
+msgid "Reference on the site"
+msgstr "Référence sur le site"
+
+#. module: magento_base
+#: model:ir.model.fields,field_description:magento_base.field_magento_sent_value__refused_at
+msgid "Refused At"
+msgstr "Refusée le"
+
+#. module: magento_base
+#: model:ir.model.fields,field_description:magento_base.field_magento_sent_value__refused_message
+msgid "Refused Message"
+msgstr "Réponse du refus"
+
+#. module: magento_base
+#: model:ir.model.fields,field_description:magento_base.field_magento_sent_value__refused_values
+msgid "Refused Values"
+msgstr "Valeurs refusées"
+
+#. module: magento_base
+#: model:ir.model.fields,field_description:magento_base.field_magento_sent_value__resend_count
+msgid "Resend Count"
+msgstr "Nombre de « Tout renvoyer »"
+
+#. module: magento_base
+#: model:ir.model.fields,field_description:magento_base.field_magento_backend__resend_all_from
+msgid "Resend everything asked on"
+msgstr "« Tout renvoyer » demandé le"
+
+#. module: magento_base
+#: model_terms:ir.ui.view,arch_db:magento_base.magento_backend_view_form
+msgid "Resend everything to the site"
+msgstr "Tout renvoyer au site"
+
+#. module: magento_base
+#: model:ir.model.fields,field_description:magento_base.field_magento_backend__resend_all_count
+msgid "Resend everything: number"
+msgstr "« Tout renvoyer » : nombre"
 
 #. module: magento_base
 #: model:ir.model.fields,field_description:magento_base.field_magento_backend__server_env_defaults
 msgid "Server Env Defaults"
 msgstr ""
+
+#. module: magento_base
+#: model:ir.model.fields,help:magento_base.field_magento_backend__resend_all_from
+msgid ""
+"Set by « Resend everything to the site ». Every value accepted or refused by"
+" the site before this moment is sent again at the next pass of each flow, as"
+" if it had never been sent."
+msgstr "Posé par « Tout renvoyer au site ». Toute valeur acceptée ou refusée par le site avant ce moment est renvoyée au prochain passage de chaque flux, comme si elle n'avait jamais été envoyée."
 
 #. module: magento_base
 #: model:res.groups,comment:magento_base.group_magento_manager
@@ -433,6 +674,8 @@ msgstr "Alerte de silence envoyée"
 
 #. module: magento_base
 #: model:ir.model.fields,field_description:magento_base.field_magento_flow__backend_id
+#: model:ir.model.fields,field_description:magento_base.field_magento_product__backend_id
+#: model:ir.model.fields,field_description:magento_base.field_magento_sent_value__backend_id
 #: model:ir.model.fields,field_description:magento_base.field_magento_store_view__backend_id
 msgid "Site"
 msgstr "Site"
@@ -446,6 +689,11 @@ msgstr "Adresse du site"
 #: model_terms:ir.ui.view,arch_db:magento_base.magento_backend_view_form
 msgid "Site name"
 msgstr "Nom du site"
+
+#. module: magento_base
+#: model:ir.model.fields,field_description:magento_base.field_magento_product__stock_item_id
+msgid "Stock item on the site"
+msgstr "Ligne de stock sur le site"
 
 #. module: magento_base
 #: model:ir.model.fields,field_description:magento_base.field_magento_backend__store_view_ids
@@ -567,9 +815,26 @@ msgid "Token set on the server"
 msgstr "Jeton réglé sur le serveur"
 
 #. module: magento_base
+#: model:ir.model.fields,help:magento_base.field_magento_product__type_id
+msgid "Type of the product in Magento."
+msgstr "Type du produit dans Magento."
+
+#. module: magento_base
+#: model:ir.model.fields,field_description:magento_base.field_magento_product__type_id
+msgid "Type on the site"
+msgstr "Type sur le site"
+
+#. module: magento_base
 #: model:ir.model.fields,help:magento_base.field_magento_backend__tech_name
 msgid "Unique name for technical purposes. Eg: server env keys."
 msgstr ""
+
+#. module: magento_base
+#: model:ir.model.fields,help:magento_base.field_magento_sent_value__refused_values
+msgid ""
+"Values the site refused for their data. They are not sent again until they "
+"change, or until « Resend everything »."
+msgstr "Valeurs refusées par le site pour leurs données. Elles ne sont pas renvoyées tant qu'elles ne changent pas, ou jusqu'à « Tout renvoyer »."
 
 #. module: magento_base
 #: model:ir.model.fields,field_description:magento_base.field_magento_backend__timeout
@@ -587,11 +852,46 @@ msgid "What the last failed pass met, as the site or Odoo said it."
 msgstr "Ce qu'a rencontré le dernier passage en échec, tel que le site ou Odoo l'a dit."
 
 #. module: magento_base
+#: model:ir.model.fields,help:magento_base.field_magento_sent_value__refused_message
+msgid "What the site answered."
+msgstr "Ce que le site a répondu."
+
+#. module: magento_base
 #: model:ir.model.fields,help:magento_base.field_magento_backend__silence_delay
 msgid ""
 "When a watched flow has had no successful pass for this number of hours, the"
 " managers of Magento are told, once per outage. 0: no alert."
 msgstr "Quand un flux surveillé n'a eu aucun passage réussi depuis ce nombre d'heures, l'administration Magento est prévenue, une fois par panne. 0 : aucune alerte."
+
+#. module: magento_base
+#: model:ir.model.fields,help:magento_base.field_magento_sent_value__accepted_at
+msgid "When the site accepted them."
+msgstr "Quand le site les a acceptées."
+
+#. module: magento_base
+#: model:ir.model.fields,help:magento_base.field_magento_sent_value__refused_at
+msgid "When the site refused them."
+msgstr "Quand le site les a refusées."
+
+#. module: magento_base
+#: model:ir.model.fields,help:magento_base.field_magento_sent_value__key
+msgid ""
+"Which values of the record: one record sends several kinds of values, "
+"compared each on its own (the stock, the attributes, a line)."
+msgstr "Quelles valeurs de l'enregistrement : un enregistrement envoie plusieurs sortes de valeurs, comparées chacune à part (le stock, les attributs, une ligne)."
+
+#. module: magento_base
+#. odoo-python
+#: code:addons/magento_base/models/magento_backend.py:0
+msgid ""
+"Without an article of the same reference in Odoo, nothing is sent for them: "
+"%(skus)s."
+msgstr "Sans article de même référence dans Odoo, rien n'est envoyé pour eux : %(skus)s."
+
+#. module: magento_base
+#: model_terms:ir.ui.view,arch_db:magento_base.magento_product_view_search
+msgid "Without article in Odoo"
+msgstr "Sans article dans Odoo"
 
 #. module: magento_base
 #: model:ir.model.fields,field_description:magento_base.field_magento_backend__x_token_env_is_editable
@@ -614,3 +914,9 @@ msgstr "dernier succès le %(date)s UTC"
 #: code:addons/magento_base/models/magento_flow.py:0
 msgid "never successful"
 msgstr "jamais réussi"
+
+#. module: magento_base
+#. odoo-python
+#: code:addons/magento_base/models/magento_backend.py:0
+msgid "… and %(count)s more."
+msgstr "… et %(count)s de plus."

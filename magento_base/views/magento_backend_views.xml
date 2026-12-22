@@ -17,6 +17,19 @@
                         string="Read the store views of the site"
                         help="Adds the store views of the site that are missing here and updates their code and name. Nothing is removed."
                     />
+                    <button
+                        name="action_magento_read_site_products"
+                        type="object"
+                        string="Read the products of the site"
+                        help="Lists the products of the site that carry a stock (simple and virtual) and links each one to the article of Odoo of exactly the same reference. Done every night as well."
+                    />
+                    <button
+                        name="action_magento_resend_all"
+                        type="object"
+                        string="Resend everything to the site"
+                        confirm="At the next pass of each flow, every value is sent again to the site, accepted or not. Use it after a switchover, a change of the delays, or a doubt on the data of the site. Continue?"
+                        help="At the next pass of each flow (within 15 minutes), sends again every value to the site, as if it had never been sent."
+                    />
                 </header>
                 <sheet>
                     <widget
@@ -44,6 +57,7 @@
                             <field name="user_id" />
                             <field name="timeout" />
                             <field name="silence_delay" />
+                            <field name="resend_all_from" />
                         </group>
                     </group>
                     <notebook>

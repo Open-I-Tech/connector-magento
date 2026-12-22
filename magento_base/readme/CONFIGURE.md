@@ -11,3 +11,7 @@
 
 A neutralized copy of the database calls no site: its address is emptied and
 any call is refused while `database.is_neutralized` is set.
+
+4. *Read the products of the site* lists the products that carry a stock and
+   links each one to the article of Odoo of exactly the same reference. It runs
+   every night as well.

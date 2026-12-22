@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="magento_product_view_list" model="ir.ui.view">
+        <field name="model">magento.product</field>
+        <field name="arch" type="xml">
+            <list create="0" decoration-warning="not product_id">
+                <field name="backend_id" optional="hide" />
+                <field name="sku" />
+                <field name="product_id" />
+                <field name="type_id" optional="hide" />
+                <field name="magento_id" optional="hide" />
+                <field name="stock_item_id" optional="hide" />
+                <field name="active" column_invisible="1" />
+            </list>
+        </field>
+    </record>
+
+    <record id="magento_product_view_search" model="ir.ui.view">
+        <field name="model">magento.product</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="sku" />
+                <field name="product_id" />
+                <filter
+                    name="without_article"
+                    string="Without article in Odoo"
+                    domain="[('product_id', '=', False)]"
+                />
+                <filter
+                    name="archived"
+                    string="No longer on the site"
+                    domain="[('active', '=', False)]"
+                />
+            </search>
+        </field>
+    </record>
+
+    <record id="magento_product_action" model="ir.actions.act_window">
+        <field name="name">Products of the site</field>
+        <field name="res_model">magento.product</field>
+        <field name="view_mode">list</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No product read yet</p>
+            <p>
+                On the Magento site, press « Read the products of the site ».
+            </p>
+        </field>
+    </record>
+</odoo>

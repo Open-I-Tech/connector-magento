@@ -14,6 +14,12 @@ from ..client import (
     MagentoError,
     MagentoNotConfigured,
 )
+from .magento_sent_value import dumps
+
+# Products read per call by « Read the products of the site ».
+PAGE_SIZE = 500
+# Lines of an alert beyond which the list is cut.
+ALERT_LINES = 50
 
 _logger = logging.getLogger(__name__)
 
@@ -86,6 +92,24 @@ class MagentoBackend(models.Model):
         "magento.store.view", "backend_id", string="Store views"
     )
     flow_ids = fields.One2many("magento.flow", "backend_id", string="Flows")
+    resend_all_count = fields.Integer(
+        string="Resend everything: number",
+        readonly=True,
+        copy=False,
+        help="Number of times « Resend everything to the site » was pressed. A "
+        "value recorded before the last press is sent again.",
+    )
+    resend_all_from = fields.Datetime(
+        string="Resend everything asked on",
+        readonly=True,
+        copy=False,
+        help="Set by « Resend everything to the site ». Every value accepted "
+        "or refused by the site before this moment is sent again at the next "
+        "pass of each flow, as if it had never been sent.",
+    )
+    site_product_ids = fields.One2many(
+        "magento.product", "backend_id", string="Products of the site"
+    )
 
     @property
     def _server_env_fields(self):
@@ -363,5 +387,302 @@ class MagentoBackend(models.Model):
             "Magento site %s: silent flows %s, %s persons told",
             self.id,
             ", ".join(flows.mapped("code")),
+            len(partners),
+        )
+
+    # --- Send the change only (R-G6) ----------------------------------------
+
+    def _magento_sent_values(self, res_model, res_ids):
+        """{(res_id, key): row} of the values kept for these records."""
+        self.ensure_one()
+        rows = (
+            self.env["magento.sent.value"]
+            .sudo()
+            .search(
+                [
+                    ("backend_id", "=", self.id),
+                    ("res_model", "=", res_model),
+                    ("res_id", "in", list(res_ids)),
+                ]
+            )
+        )
+        return {(row.res_id, row.key): row for row in rows}
+
+    def _magento_sent_value(self, res_model, res_id, key):
+        self.ensure_one()
+        return self._magento_sent_values(res_model, [res_id]).get(
+            (res_id, key), self.env["magento.sent.value"]
+        )
+
+    def _magento_values_to_send(self, res_model, values):
+        """Keep the values that the site has not accepted yet.
+
+        :param values: {(res_id, key): value}, a value being any JSON data
+        :return: the same mapping, without the values already accepted and
+            without the values the site refused, unless « Resend everything »
+            was asked after
+        """
+        self.ensure_one()
+        rows = self._magento_sent_values(res_model, {res_id for res_id, _key in values})
+        # A count, not a date: a press in the same second as a recording must
+        # send it again.
+        resend = self.sudo().resend_all_count
+        to_send = {}
+        for record_key, value in values.items():
+            row = rows.get(record_key)
+            if not row or row.resend_count < resend:
+                to_send[record_key] = value
+                continue
+            stored = dumps(value)
+            if row.refused_values == stored:
+                continue  # refused for its data: not tried again (R-G5)
+            if row.accepted_values == stored:
+                continue  # already accepted (R-G6)
+            to_send[record_key] = value
+        return to_send
+
+    def _magento_write_sent_value(self, res_model, res_id, key, vals):
+        self.ensure_one()
+        vals = dict(vals, resend_count=self.sudo().resend_all_count)
+        row = self._magento_sent_value(res_model, res_id, key)
+        if row:
+            row.sudo().write(vals)
+        else:
+            self.env["magento.sent.value"].sudo().create(
+                dict(
+                    vals,
+                    backend_id=self.id,
+                    res_model=res_model,
+                    res_id=res_id,
+                    key=key,
+                )
+            )
+
+    def _magento_record_accepted(self, res_model, res_id, key, value):
+        """The site accepted this value: it is not sent again."""
+        self._magento_write_sent_value(
+            res_model,
+            res_id,
+            key,
+            {
+                "accepted_values": dumps(value),
+                "accepted_at": fields.Datetime.now(),
+                "refused_values": False,
+                "refused_at": False,
+                "refused_message": False,
+            },
+        )
+
+    def _magento_record_refused(self, res_model, res_id, key, value, message):
+        """The site refused this value for its data: it stays to send, but is
+        not tried again until it changes. To call after the rollback of the
+        savepoint of the call."""
+        vals = {
+            "refused_values": dumps(value),
+            "refused_at": fields.Datetime.now(),
+            "refused_message": (message or "")[:250],
+        }
+        row = self._magento_sent_value(res_model, res_id, key)
+        if row and row.resend_count < self.sudo().resend_all_count:
+            # Accepted before « Resend everything »: no longer counts as sent.
+            vals.update(accepted_values=False, accepted_at=False)
+        self._magento_write_sent_value(res_model, res_id, key, vals)
+
+    def action_magento_resend_all(self):
+        """Send everything again at the next pass of each flow (R-G6).
+
+        Writes the site only: the rows of the sent values have one writer, the
+        pass of their flow, which compares their date with this one.
+        """
+        for backend in self:
+            backend.write(
+                {
+                    "resend_all_from": fields.Datetime.now(),
+                    "resend_all_count": backend.resend_all_count + 1,
+                }
+            )
+            backend.message_post(
+                body=self.env._(
+                    "Everything will be sent again to the site at the next pass "
+                    "of each flow (within 15 minutes)."
+                )
+            )
+        return True
+
+    # --- Products of the site -----------------------------------------------
+
+    def _magento_site_product_types(self):
+        """Types of the products of the site that carry a stock."""
+        return ("simple", "virtual")
+
+    def _magento_read_site_product_pages(self):
+        """Every product of the site of the types read, page by page."""
+        self.ensure_one()
+        size = self.env.context.get("magento_page_size") or PAGE_SIZE
+        items = []
+        current = 1
+        while True:
+            answer = self._magento_call(
+                "GET",
+                "products",
+                params={
+                    "searchCriteria[filterGroups][0][filters][0][field]": "type_id",
+                    "searchCriteria[filterGroups][0][filters][0][value]": ",".join(
+                        self._magento_site_product_types()
+                    ),
+                    "searchCriteria[filterGroups][0][filters][0][conditionType]": "in",
+                    "searchCriteria[pageSize]": size,
+                    "searchCriteria[currentPage]": current,
+                    "fields": "items[id,sku,type_id,extension_attributes"
+                    "[stock_item[item_id]]],total_count",
+                },
+            )
+            answer = answer if isinstance(answer, dict) else {}
+            page = [
+                item
+                for item in answer.get("items") or []
+                if isinstance(item, dict) and item.get("sku")
+            ]
+            items += page
+            total = answer.get("total_count") or 0
+            if not page or current * size >= total:
+                return items
+            current += 1
+
+    def _magento_link_site_products(self, items):
+        """Create, update and archive the products of the site; return the
+        references that match no article."""
+        self.ensure_one()
+        SiteProduct = self.env["magento.product"].sudo()
+        skus = [item["sku"] for item in items]
+        articles = {}
+        for product in (
+            self.env["product.product"].sudo().search([("default_code", "in", skus)])
+        ):
+            # Exact match only (R-I14): a reference shared by two articles
+            # links neither.
+            articles.setdefault(product.default_code, []).append(product)
+        existing = {
+            link.sku: link
+            for link in SiteProduct.with_context(active_test=False).search(
+                [("backend_id", "=", self.id)]
+            )
+        }
+        unmatched = []
+        to_create = []
+        seen = SiteProduct
+        for item in items:
+            sku = item["sku"]
+            found = articles.get(sku) or []
+            product = found[0] if len(found) == 1 else self.env["product.product"]
+            if not product:
+                unmatched.append(sku)
+            stock_item = (item.get("extension_attributes") or {}).get(
+                "stock_item"
+            ) or {}
+            vals = {
+                "product_id": product.id,
+                "magento_id": item.get("id") or 0,
+                "type_id": item.get("type_id"),
+                "stock_item_id": stock_item.get("item_id") or 0,
+                "active": True,
+            }
+            link = existing.get(sku)
+            if link:
+                link.write(vals)
+                seen |= link
+            else:
+                to_create.append(dict(vals, backend_id=self.id, sku=sku))
+        if to_create:
+            SiteProduct.create(to_create)
+        (SiteProduct.browse([link.id for link in existing.values()]) - seen).filtered(
+            "active"
+        ).write({"active": False})
+        return unmatched
+
+    def action_magento_read_site_products(self):
+        """Read the products of the site and link them to the articles of Odoo
+        by their reference. Nothing is written if the reading fails half way."""
+        messages = []
+        for backend in self:
+            try:
+                items = backend._magento_read_site_product_pages()
+            except MagentoError as exc:
+                raise UserError(backend._magento_error_text(exc)) from exc
+            unmatched = backend._magento_link_site_products(items)
+            message = self.env._(
+                "%(count)s products read on the site %(site)s.",
+                count=len(items),
+                site=backend.name,
+            )
+            if unmatched:
+                message += " " + self.env._(
+                    "Without an article of the same reference in Odoo, nothing "
+                    "is sent for them: %(skus)s.",
+                    skus=", ".join(unmatched[:ALERT_LINES])
+                    + (" …" if len(unmatched) > ALERT_LINES else ""),
+                )
+            messages.append(message)
+        return self._notification("success", "\n".join(messages))
+
+    @api.model
+    def _cron_magento_read_site_products(self):
+        for backend in self.search([("location", "!=", False)]):
+            try:
+                backend.action_magento_read_site_products()
+            except UserError as exc:
+                _logger.warning(
+                    "Magento site %s: products of the site not read: %s",
+                    backend.id,
+                    exc,
+                )
+
+    # --- Alerts of a pass (R-G5) --------------------------------------------
+
+    def _magento_alert(self, title, lines, intro=None):
+        """Tell the managers what a pass met, in a transaction of its own:
+        the transaction of the pass may still be rolled back.
+
+        :param title: what was sent (the name of the flow)
+        :param lines: what happened, one line per record
+        :param intro: what to do; by default, the text of a refusal of data
+        """
+        self.ensure_one()
+        shown = list(lines[:ALERT_LINES])
+        if len(lines) > ALERT_LINES:
+            shown.append(
+                self.env._("… and %(count)s more.", count=len(lines) - ALERT_LINES)
+            )
+        intro = intro or self.env._(
+            "%(flow)s: the site %(site)s refused what follows. Correct the "
+            "data in Odoo or on the site; the value is sent again when it "
+            "changes, or with « Resend everything to the site ».",
+            flow=title,
+            site=self.sudo().name,
+        )
+        body = Markup("<p>%s</p><ul>%s</ul>") % (
+            intro,
+            Markup("").join(Markup("<li>%s</li>") % line for line in shown),
+        )
+        backend_id = self.id
+        uid = self.env.uid
+        context = self.env.context
+        with self.env.registry.cursor() as cr:
+            # sudo: the pass runs under the technical user, who may not read
+            # the site; the alert is posted by Odoo.
+            env = api.Environment(cr, uid, context, su=True)
+            backend = env["magento.backend"].browse(backend_id)
+            partners = backend._magento_alert_recipients()
+            backend.sudo().message_post(
+                body=body,
+                partner_ids=partners.ids,
+                subtype_xmlid="mail.mt_comment",
+                message_type="notification",
+            )
+        _logger.info(
+            "Magento site %s: %s, %s lines told to %s persons",
+            backend_id,
+            title,
+            len(lines),
             len(partners),
         )
