@@ -8,3 +8,4 @@ from . import test_alert
 from . import test_product_create
 from . import test_prices
 from . import test_image
+from . import test_orders

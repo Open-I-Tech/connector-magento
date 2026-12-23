@@ -7,7 +7,7 @@
     "summary": "Generic link to a Magento 2 site: settings, REST client, "
     "store views, flows and their silence alert, products created on the "
     "site, prices and images read from it, on queue_job",
-    "version": "19.0.1.2.0",
+    "version": "19.0.1.3.0",
     "category": "Connector",
     "author": "Open-I-Tech",
     "website": "https://github.com/OCA/connector-magento",
