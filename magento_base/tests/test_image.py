@@ -156,18 +156,18 @@ class TestImage(MagentoCase):
         self.assertFalse(site.calls)
         self.assertTrue(self.hook.image_1920)
 
-    def _reference(self):
+    def _reference(self, sku="REF"):
         """A product whose image was read before: it proves the path."""
         product = self.env["product.product"].create(
-            {"name": "Reference", "default_code": "REF"}
+            {"name": f"Reference {sku}", "default_code": sku}
         )
         return self.env["magento.product"].create(
             {
                 "backend_id": self.backend.id,
-                "sku": "REF",
+                "sku": sku,
                 "product_id": product.id,
-                "image_file_site": "/r/ref.jpg",
-                "image_file": "/r/ref.jpg",
+                "image_file_site": f"/r/{sku}.jpg",
+                "image_file": f"/r/{sku}.jpg",
                 "image_read_ok": True,
             }
         )
@@ -178,7 +178,7 @@ class TestImage(MagentoCase):
         self._reference()
         self.registry_enter_test_mode()
         site = self._read_images(FakeResponse(404, {}), ImageResponse(PIXEL))
-        self.assertTrue(site.calls[1]["url"].endswith("/r/ref.jpg"))
+        self.assertTrue(site.calls[1]["url"].endswith("/r/REF.jpg"))
         self.assertFalse(self.hook.image_1920)
         alerts = self.backend.message_ids.filtered(
             lambda m: self.manager.partner_id in m.partner_ids
@@ -241,8 +241,8 @@ class TestImage(MagentoCase):
         self.assertIn("403", alerts[0].body)
 
     def test_a_wrong_path_of_the_media_marks_nothing(self):
-        """Three images not found in a row from the start of a task: the path
-        of the media is wrong, not the images."""
+        """No image of the task found, and no image read before to prove the
+        path: the path of the media is wrong, not the images."""
         Product = self.env["product.product"]
         items = []
         for index in range(4):
@@ -362,3 +362,41 @@ class TestImage(MagentoCase):
         self.registry_enter_test_mode()
         self._read_images(*[FakeResponse(404, {})] * 5)
         self.assertFalse(any(links.mapped("image_file")))
+
+    # -- Review 3 --------------------------------------------------------------
+
+    def test_r3_a_dead_reference_gives_way_to_another(self):
+        """M1 of the review 3: a reference whose file is gone on the site is
+        not one; the next one decides."""
+        links = self._four()
+        dead = self._reference("AAA")
+        self._reference("ZZZ")
+        self.registry_enter_test_mode()
+        self._read_images(
+            *[FakeResponse(404, {})] * 4,
+            FakeResponse(404, {}),
+            ImageResponse(PIXEL),
+        )
+        self.assertEqual(links.mapped("image_file"), [f"/p/{i}.jpg" for i in range(4)])
+        self.assertFalse(dead.image_read_ok)
+
+    def test_r3_a_reference_whose_image_changed_is_not_one(self):
+        links = self._four()
+        moved = self._reference("AAA")
+        moved.image_file_site = "/r/AAA_new.jpg"
+        self._reference("ZZZ")
+        self.registry_enter_test_mode()
+        # The product AAA is to read again (its image changed): it is read in
+        # the lot, not taken as a reference with its old file.
+        site = self._read_images(*[FakeResponse(404, {})] * 5, ImageResponse(PIXEL))
+        urls = [call["url"] for call in site.calls]
+        self.assertFalse([url for url in urls if url.endswith("/r/AAA.jpg")])
+        self.assertTrue(urls[-1].endswith("/r/ZZZ.jpg"))
+        self.assertEqual(links[0].image_file, "/p/0.jpg")
+
+    def test_r3_a_passing_failure_on_the_reference_tries_again(self):
+        self._four()
+        self._reference()
+        self.registry_enter_test_mode()
+        with self.assertRaises(RetryableJobError):
+            self._read_images(*[FakeResponse(404, {})] * 4, FakeResponse(503, {}))

@@ -32,6 +32,9 @@ _logger = logging.getLogger(__name__)
 
 # Images downloaded by one task; the next ones by the next task.
 IMAGE_BUDGET = 50
+# Images read before that are asked again to tell a wrong path of the media
+# from images missing on the site.
+MEDIA_REFERENCES = 3
 
 
 class MagentoBackend(models.Model):
@@ -168,7 +171,15 @@ class MagentoBackend(models.Model):
             else:
                 found = True
             read |= site_product
-        if failures and not found and not backend._magento_media_readable(client, read):
+        readable = found or not failures
+        if not readable:
+            try:
+                readable = backend._magento_media_readable(client, read)
+            except MagentoTransientError as exc:
+                # M2 of the review 3: as in the loop above.
+                backend._magento_images_unavailable(title, exc)
+                raise RetryableJobError(str(exc), seconds=600) from exc
+        if not readable:
             # N2 of the review 2: no image of the task, nor one read before,
             # can be read: the access or the path of the media is wrong, not
             # the images. Nothing is marked; told once per task.
@@ -223,26 +234,48 @@ class MagentoBackend(models.Model):
             )
 
     def _magento_media_readable(self, client, tried):
-        """Whether the media of the site can be read: an image read before
-        with success is asked again. Without one, the media are taken as not
-        readable."""
+        """Whether the media of the site can be read: up to three images read
+        before with success, and still the image of their product on the
+        site, are asked again. A reference the site no longer gives is no
+        longer one. Without any, the media are taken as not readable.
+
+        :raise MagentoTransientError: the site does not answer
+        """
         self.ensure_one()
-        reference = self.env["magento.product"].search(
-            [
-                ("backend_id", "=", self.id),
-                ("image_read_ok", "=", True),
-                ("image_file", "!=", False),
-                ("id", "not in", tried.ids),
-            ],
-            limit=1,
+        self.env["magento.product"].flush_model(
+            ["backend_id", "image_read_ok", "image_file", "image_file_site"]
         )
-        if not reference:
-            return False
-        try:
-            content = client.download(self._magento_image_url(reference.image_file))
-        except (MagentoAuthError, MagentoDataError):
-            return False
-        return guess_mimetype(content or b"").startswith("image/")
+        self.env.cr.execute(
+            SQL(
+                """
+                SELECT id FROM magento_product
+                 WHERE backend_id = %s
+                   AND image_read_ok
+                   AND image_file IS NOT NULL
+                   AND image_file = image_file_site
+                   AND NOT (id = ANY(%s))
+                 ORDER BY id
+                 LIMIT %s
+                """,
+                self.id,
+                tried.ids or [0],
+                MEDIA_REFERENCES,
+            )
+        )
+        references = self.env["magento.product"].browse(
+            [row[0] for row in self.env.cr.fetchall()]
+        )
+        for reference in references:
+            try:
+                content = client.download(self._magento_image_url(reference.image_file))
+            except (MagentoAuthError, MagentoDataError):
+                # M1 of the review 3: gone on the site, no longer a reference.
+                reference.image_read_ok = False
+                continue
+            if guess_mimetype(content or b"").startswith("image/"):
+                return True
+            reference.image_read_ok = False
+        return False
 
     def _magento_put_image(self, site_product, content):
         """Put a downloaded image on the article; return why it is not one,
