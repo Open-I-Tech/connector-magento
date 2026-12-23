@@ -366,6 +366,16 @@ class MagentoBackend(models.Model):
                 self.id,
                 ", ".join(flows.mapped("code")),
             )
+        # The scheduled action runs without language: the text is written in
+        # the language of the people told (the first one that has one), else
+        # in the one of the company, never left in English by default.
+        lang = (
+            next((p.lang for p in partners if p.lang), False)
+            or self.env.company.partner_id.lang
+        )
+        if lang:
+            self = self.with_context(lang=lang)  # noqa: PLW0642
+            flows = flows.with_context(lang=lang)
         lines = Markup("").join(
             Markup("<li>%s: %s. %s</li>")
             % (flow.name, flow._last_success_label(), flow._last_failure_label())
