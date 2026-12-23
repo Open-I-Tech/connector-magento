@@ -59,6 +59,11 @@ class MagentoProduct(models.Model):
         "if the site could not give it. When the image of the site changes, "
         "it is read again.",
     )
+    image_read_ok = fields.Boolean(
+        string="Main image put on the article",
+        help="Ticked when the last main image read was put on the article; "
+        "not ticked when the site could not give it.",
+    )
     active = fields.Boolean(
         default=True,
         help="Not ticked: the product was not found on the site at the last "

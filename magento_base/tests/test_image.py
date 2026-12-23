@@ -156,10 +156,29 @@ class TestImage(MagentoCase):
         self.assertFalse(site.calls)
         self.assertTrue(self.hook.image_1920)
 
+    def _reference(self):
+        """A product whose image was read before: it proves the path."""
+        product = self.env["product.product"].create(
+            {"name": "Reference", "default_code": "REF"}
+        )
+        return self.env["magento.product"].create(
+            {
+                "backend_id": self.backend.id,
+                "sku": "REF",
+                "product_id": product.id,
+                "image_file_site": "/r/ref.jpg",
+                "image_file": "/r/ref.jpg",
+                "image_read_ok": True,
+            }
+        )
+
     def test_r_g5_an_image_not_found_is_told_once(self):
         self._read_products(item(7837, "004383", media=[entry("/s/t/store.jpg")]))
+        # After the reading, which archives the products it does not read.
+        self._reference()
         self.registry_enter_test_mode()
-        self._read_images(FakeResponse(404, {}))
+        site = self._read_images(FakeResponse(404, {}), ImageResponse(PIXEL))
+        self.assertTrue(site.calls[1]["url"].endswith("/r/ref.jpg"))
         self.assertFalse(self.hook.image_1920)
         alerts = self.backend.message_ids.filtered(
             lambda m: self.manager.partner_id in m.partner_ids
@@ -234,7 +253,7 @@ class TestImage(MagentoCase):
         self._read_products(*items)
         self.registry_enter_test_mode()
         site = self._read_images(*[FakeResponse(404, {})] * 4)
-        self.assertEqual(len(site.calls), 3)
+        self.assertEqual(len(site.calls), 4)
         links = self.env["magento.product"].search(
             [("sku", "in", ["P0", "P1", "P2", "P3"])]
         )
@@ -279,3 +298,67 @@ class TestImage(MagentoCase):
             with fake_site(FakeResponse(200, {"items": [], "total_count": 0})):
                 self.env["magento.backend"]._cron_magento_read_site_products()
         self.assertEqual(hook.call_count, 2)
+
+    # -- Review 2 (N2): images missing on the site do not block the others ---
+
+    def _four(self):
+        Product = self.env["product.product"]
+        items = []
+        for index in range(4):
+            Product.create({"name": f"P{index}", "default_code": f"P{index}"})
+            items.append(
+                item(100 + index, f"P{index}", media=[entry(f"/p/{index}.jpg")])
+            )
+        self._read_products(*items)
+        return self.env["magento.product"].search(
+            [("sku", "in", ["P0", "P1", "P2", "P3"])], order="id"
+        )
+
+    def test_n2_three_images_missing_then_one_found_go_on(self):
+        links = self._four()
+        self.registry_enter_test_mode()
+        site = self._read_images(
+            FakeResponse(404, {}),
+            FakeResponse(404, {}),
+            FakeResponse(404, {}),
+            ImageResponse(PIXEL),
+        )
+        self.assertEqual(len(site.calls), 4)
+        self.assertEqual(links.mapped("image_file"), [f"/p/{i}.jpg" for i in range(4)])
+        self.assertTrue(links[3].product_id.image_1920)
+        alerts = self.backend.message_ids.filtered(
+            lambda m: self.manager.partner_id in m.partner_ids
+        )
+        self.assertEqual(len(alerts), 1)
+        self.assertIn("P0", alerts[0].body)
+        self.assertNotIn("P3", alerts[0].body)
+        # The queue goes on: nothing is asked again.
+        self.assertFalse(self._read_images().calls)
+
+    def test_n2_one_image_refused_then_one_found_go_on(self):
+        Product = self.env["product.product"]
+        for code in ("P0", "P9"):
+            Product.create({"name": code, "default_code": code})
+        self._read_products(
+            item(100, "P0", media=[entry("/p/0.jpg")]),
+            item(109, "P9", media=[entry("/p/9.jpg")]),
+        )
+        self.registry_enter_test_mode()
+        self._read_images(FakeResponse(403, {}), ImageResponse(PIXEL))
+        p0 = self.env["magento.product"].search([("sku", "=", "P0")])
+        p9 = self.env["magento.product"].search([("sku", "=", "P9")])
+        self.assertEqual((p0.image_file, p9.image_file), ("/p/0.jpg", "/p/9.jpg"))
+
+    def test_n2_all_missing_and_the_reference_found_are_errors_of_products(self):
+        links = self._four()
+        self._reference()
+        self.registry_enter_test_mode()
+        self._read_images(*[FakeResponse(404, {})] * 4, ImageResponse(PIXEL))
+        self.assertEqual(links.mapped("image_file"), [f"/p/{i}.jpg" for i in range(4)])
+
+    def test_n2_all_missing_and_the_reference_missing_marks_nothing(self):
+        links = self._four()
+        self._reference()
+        self.registry_enter_test_mode()
+        self._read_images(*[FakeResponse(404, {})] * 5)
+        self.assertFalse(any(links.mapped("image_file")))

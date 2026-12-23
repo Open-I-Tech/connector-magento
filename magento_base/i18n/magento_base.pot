@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0-20261112\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-23 07:57+0000\n"
-"PO-Revision-Date: 2026-12-23 07:57+0000\n"
+"POT-Creation-Date: 2026-12-23 08:11+0000\n"
+"PO-Revision-Date: 2026-12-23 08:11+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -485,6 +485,11 @@ msgstr ""
 #. module: magento_base
 #: model:ir.model.fields,field_description:magento_base.field_magento_product__image_file_site
 msgid "Main image on the site"
+msgstr ""
+
+#. module: magento_base
+#: model:ir.model.fields,field_description:magento_base.field_magento_product__image_read_ok
+msgid "Main image put on the article"
 msgstr ""
 
 #. module: magento_base
@@ -1033,9 +1038,10 @@ msgstr ""
 #. odoo-python
 #: code:addons/magento_base/models/magento_backend_image.py:0
 msgid ""
-"The site %(site)s finds none of the first main images asked: the path of the"
-" media is probably wrong. Check « Path of the media » on the site; no image "
-"was marked as read."
+"The site %(site)s gives none of the main images asked, nor one read before: "
+"Odoo is refused the media, or « Path of the media » on the site is wrong. "
+"Ask the Magento team; no image was marked as read, they are read again after"
+" the next reading of the products of the site."
 msgstr ""
 
 #. module: magento_base
@@ -1061,15 +1067,6 @@ msgstr ""
 msgid ""
 "The site %(site)s refused to create the article %(sku)s: %(error)s. Correct "
 "the article or the site, then click « Create on Magento » again."
-msgstr ""
-
-#. module: magento_base
-#. odoo-python
-#: code:addons/magento_base/models/magento_backend_image.py:0
-msgid ""
-"The site %(site)s refuses its images to Odoo: no main image is read. Ask the"
-" Magento team to let the server of Odoo read the media; they are read again "
-"after the next reading of the products of the site."
 msgstr ""
 
 #. module: magento_base
@@ -1103,6 +1100,13 @@ msgid ""
 "site (section [magento_backend.<technical name>], key token). The token "
 "itself is never shown. Not ticked: Odoo calls nothing on this site; ask the "
 "administrator of the server."
+msgstr ""
+
+#. module: magento_base
+#: model:ir.model.fields,help:magento_base.field_magento_product__image_read_ok
+msgid ""
+"Ticked when the last main image read was put on the article; not ticked when"
+" the site could not give it."
 msgstr ""
 
 #. module: magento_base

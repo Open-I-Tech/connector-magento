@@ -32,9 +32,6 @@ _logger = logging.getLogger(__name__)
 
 # Images downloaded by one task; the next ones by the next task.
 IMAGE_BUDGET = 50
-# Images not found in a row at the start of a task: the path of the media is
-# wrong, not the images.
-MEDIA_PATH_CHECK = 3
 
 
 class MagentoBackend(models.Model):
@@ -147,63 +144,54 @@ class MagentoBackend(models.Model):
         title = backend.env._("Main images of the products")
         failures = []
         read = backend.env["magento.product"]
-        not_found = 0
+        failed = set()
+        found = False
         for site_product in backend.env["magento.product"].browse(ids[:budget]):
-            file = site_product.image_file_site
             try:
-                content = client.download(backend._magento_image_url(file))
-            except MagentoTransientError as exc:
-                if backend._magento_last_try():
-                    backend._magento_alert(
-                        title,
-                        [str(exc)],
-                        intro=backend.env._(
-                            "The site %(site)s is not available: the main images "
-                            "of the products are not read. They are read again "
-                            "after the next reading of the products of the site.",
-                            site=backend.name,
-                        ),
-                    )
-                raise RetryableJobError(str(exc), seconds=600) from exc
-            except MagentoAuthError as exc:
-                backend._magento_alert(
-                    title,
-                    [str(exc)],
-                    intro=backend.env._(
-                        "The site %(site)s refuses its images to Odoo: no main "
-                        "image is read. Ask the Magento team to let the server "
-                        "of Odoo read the media; they are read again after the "
-                        "next reading of the products of the site.",
-                        site=backend.name,
-                    ),
+                content = client.download(
+                    backend._magento_image_url(site_product.image_file_site)
                 )
-                return False
-            except MagentoDataError as exc:
+            except MagentoTransientError as exc:
+                backend._magento_images_unavailable(title, exc)
+                raise RetryableJobError(str(exc), seconds=600) from exc
+            except (MagentoAuthError, MagentoDataError) as exc:
+                # An image the site cannot give: the error of this product,
+                # unless no image at all can be read (decided below).
                 failures.append(f"{site_product.sku}: {exc}")
+                failed.add(site_product.id)
                 read |= site_product
-                if exc.status == 404 and not_found is not None:
-                    not_found += 1
-                    if not_found >= MEDIA_PATH_CHECK:
-                        backend._magento_alert(
-                            title,
-                            failures,
-                            intro=backend.env._(
-                                "The site %(site)s finds none of the first main "
-                                "images asked: the path of the media is probably "
-                                "wrong. Check « Path of the media » on the site; "
-                                "no image was marked as read.",
-                                site=backend.name,
-                            ),
-                        )
-                        return False
                 continue
-            not_found = None  # an image was found: the path is right
             failure = backend._magento_put_image(site_product, content)
             if failure:
                 failures.append(f"{site_product.sku}: {failure}")
+                failed.add(site_product.id)
+            else:
+                found = True
             read |= site_product
+        if failures and not found and not backend._magento_media_readable(client, read):
+            # N2 of the review 2: no image of the task, nor one read before,
+            # can be read: the access or the path of the media is wrong, not
+            # the images. Nothing is marked; told once per task.
+            backend._magento_alert(
+                title,
+                failures,
+                intro=backend.env._(
+                    "The site %(site)s gives none of the main images asked, nor "
+                    "one read before: Odoo is refused the media, or « Path of "
+                    "the media » on the site is wrong. Ask the Magento team; no "
+                    "image was marked as read, they are read again after the "
+                    "next reading of the products of the site.",
+                    site=backend.name,
+                ),
+            )
+            return False
         for site_product in read:
-            site_product.image_file = site_product.image_file_site
+            site_product.write(
+                {
+                    "image_file": site_product.image_file_site,
+                    "image_read_ok": site_product.id not in failed,
+                }
+            )
         if len(ids) > budget:
             backend._magento_plan_image_reading()
         if failures:
@@ -219,6 +207,42 @@ class MagentoBackend(models.Model):
                 ),
             )
         return True
+
+    def _magento_images_unavailable(self, title, exc):
+        """A passing failure: told at the last try of the task only."""
+        if self._magento_last_try():
+            self._magento_alert(
+                title,
+                [str(exc)],
+                intro=self.env._(
+                    "The site %(site)s is not available: the main images of the "
+                    "products are not read. They are read again after the next "
+                    "reading of the products of the site.",
+                    site=self.name,
+                ),
+            )
+
+    def _magento_media_readable(self, client, tried):
+        """Whether the media of the site can be read: an image read before
+        with success is asked again. Without one, the media are taken as not
+        readable."""
+        self.ensure_one()
+        reference = self.env["magento.product"].search(
+            [
+                ("backend_id", "=", self.id),
+                ("image_read_ok", "=", True),
+                ("image_file", "!=", False),
+                ("id", "not in", tried.ids),
+            ],
+            limit=1,
+        )
+        if not reference:
+            return False
+        try:
+            content = client.download(self._magento_image_url(reference.image_file))
+        except (MagentoAuthError, MagentoDataError):
+            return False
+        return guess_mimetype(content or b"").startswith("image/")
 
     def _magento_put_image(self, site_product, content):
         """Put a downloaded image on the article; return why it is not one,
