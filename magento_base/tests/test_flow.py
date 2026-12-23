@@ -111,6 +111,18 @@ class TestFlow(MagentoCase):
         )
         self.assertEqual(len(alert), 1)
 
+    def test_the_alert_is_in_the_language_of_the_managers(self):
+        """The scheduled action runs without language: the alert must not be
+        left in English for a French team (CLAUDE.md 7)."""
+        self.env["res.lang"]._activate_lang("fr_FR")
+        self.env["ir.module.module"]._load_module_terms(["magento_base"], ["fr_FR"])
+        self.dev.lang = "fr_FR"
+        self._check_at(NOW + timedelta(hours=3))
+        body = self._alerts().body
+        self.assertIn("Aucun passage réussi", body)
+        self.assertIn("dernier succès le", body)
+        self.assertNotIn("No successful pass", body)
+
     def test_the_check_does_not_write_the_flow_row(self):
         """The flow row has one writer, its pass (pitfall 148.2)."""
         with mock.patch.object(
