@@ -31,8 +31,8 @@ class MagentoStoreView(models.Model):
         string="Pricelist",
         ondelete="set null",
         help="Native pricelist that receives the prices and the promotions of "
-        "this store view, read every night. Empty: the prices of this view are "
-        "not read.",
+        "this store view, at each reading of the prices of the site. Empty: "
+        "the prices of this view are not read.",
     )
     active = fields.Boolean(
         default=True,

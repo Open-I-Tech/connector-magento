@@ -5,6 +5,8 @@ pricelist of the view, with the dates of the promotions."""
 from datetime import datetime
 from unittest import mock
 
+from freezegun import freeze_time
+
 from odoo.tests import tagged
 
 from .common import FakeResponse, MagentoCase, fake_site
@@ -175,6 +177,10 @@ class TestPrices(MagentoCase):
         self.assertEqual(
             self._price(list_de, hook, datetime(2027, 1, 15, 22, 59)), 39.9
         )
+        # 16th at 0:30 in Paris is the 15th at 23:30 UTC: over.
+        self.assertEqual(
+            self._price(list_de, hook, datetime(2027, 1, 15, 23, 30)), 49.9
+        )
         self.assertEqual(self._price(list_de, hook, datetime(2027, 1, 16, 12)), 49.9)
         self.assertEqual(
             self._price(self.list_fr, hook, datetime(2027, 1, 12, 12)), 49.9
@@ -293,3 +299,34 @@ class TestPrices(MagentoCase):
         self.assertEqual(len(site.calls), 1)
         now = datetime(2026, 12, 23, 12)
         self.assertEqual(self._price(self.list_fr, self.hook, now), 49.9)
+
+    # -- Review 1 ------------------------------------------------------------
+
+    def test_q4_a_promotion_over_is_removed(self):
+        with freeze_time("2027-01-20 12:00:00"):
+            self._read(
+                base(("004383", 0, 49.9)),
+                special(
+                    ("004383", 0, 39.9, "2027-01-10 00:00:00", "2027-01-15 00:00:00")
+                ),
+            )
+        self.assertFalse(
+            self._items().filtered(lambda item: item.magento_price_kind == "special")
+        )
+
+    def test_a_special_price_above_the_price_is_not_a_promotion(self):
+        """Magento sells at the lower of the two."""
+        self._read(
+            base(("004383", 0, 49.9)),
+            special(("004383", 0, 59.9, "2027-01-10 00:00:00", "2027-01-15 00:00:00")),
+        )
+        self.assertEqual(
+            self._price(self.list_fr, self.hook, datetime(2027, 1, 12, 12)), 49.9
+        )
+
+    def test_the_rules_of_the_connector_are_not_copied_with_their_pricelist(self):
+        self._read(base(("004383", 0, 49.9)))
+        copy = self.list_fr.copy()
+        self.assertTrue(copy.item_ids)
+        self.assertFalse(copy.item_ids.filtered("magento_store_view_id"))
+        self.assertFalse(copy.item_ids.filtered("magento_price_kind"))

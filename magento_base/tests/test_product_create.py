@@ -216,3 +216,10 @@ class TestProductCreate(MagentoCase):
         self.backend.location = False
         with self.assertRaisesRegex(UserError, "address"):
             self.product.with_user(self.article_keeper).action_magento_create()
+
+    def test_a_reference_emptied_after_the_click_is_told_on_the_article(self):
+        self.product.default_code = False
+        site, result = self._create()
+        self.assertEqual(result, "refused")
+        self.assertFalse(site.calls)
+        self.assertIn("internal reference", self._messages()[0].body)

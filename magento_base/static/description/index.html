@@ -379,7 +379,9 @@ ul.auto-toc {
 <tt class="docutils literal">connector</tt> framework: settings of the site, a REST client that sorts
 the errors of Magento (data, passing, access), the store views, and the
 flows with the date of their last successful pass and an alert when one
-stays silent.</p>
+stays silent. It also creates a disabled product on the site from an
+article, and reads the prices, the promotions and the main image of the
+products of the site.</p>
 <p>The business rules (which orders are imported, what is sent) live in a
 module of the integrator that depends on this one.</p>
 <div class="admonition important">
@@ -424,6 +426,10 @@ and any call is refused while <tt class="docutils literal">database.is_neutraliz
 <li><em>Read the products of the site</em> lists the products that carry a stock
 and links each one to the article of Odoo of exactly the same
 reference. It runs every night as well.</li>
+<li>Give each store view the pricelist that receives its prices (<em>Store
+views</em> tab), and the time zone of the site (dates of the promotions).</li>
+<li><em>Attribute set of the created products</em>: the attribute set given by
+the Magento team to the products created by <em>Create on Magento</em>.</li>
 </ol>
 </div>
 <div class="section" id="usage">
@@ -438,6 +444,27 @@ changes. <em>Resend everything to the site</em> makes the next pass of each
 flow send every value again.</p>
 <p><strong>Alerts.</strong> <tt class="docutils literal">_magento_alert</tt> tells the Magento managers what a pass
 met, in a transaction of its own.</p>
+<p><strong>Create on Magento.</strong> The button of the article (group <em>Products /
+Create</em>) plans one task per site. The task reads the reference on the
+site: if it exists, the article is only linked to it, nothing is
+written; otherwise the product is created <strong>disabled</strong>, with a
+<tt class="docutils literal">url_key</tt> made of the name and the reference, a price of 0 (the site
+asks one) and the attributes a module adds
+(<tt class="docutils literal">_magento_product_create_attributes</tt>). The outcome is written on the
+article.</p>
+<p><strong>Prices.</strong> <tt class="docutils literal">_magento_update_prices</tt> reads the prices and the
+promotions of a lot of products in two calls
+(<tt class="docutils literal"><span class="pre">base-prices-information</span></tt>, <tt class="docutils literal"><span class="pre">special-price-information</span></tt>) and keeps
+them as rules of the pricelist of each store view: a fixed price per
+article, a dated rule per promotion (whole days in the time zone of the
+site), and a last rule « every article: 0 », so that an article that the
+website of the view does not sell comes at 0, to enter. Only the rules
+of the connector are written. <em>Read the prices</em> runs it for every
+product; a module may plan it as tasks.</p>
+<p><strong>Images.</strong> The reading of the products of the site keeps the file of
+the main image of each product; a task downloads the images whose file
+changed and puts them on the article. An image is never sent back, the
+description of the site is never read.</p>
 </div>
 <div class="section" id="bug-tracker">
 <h2><a class="toc-backref" href="#toc-entry-3">Bug Tracker</a></h2>

@@ -122,6 +122,7 @@ class MagentoBackend(models.Model):
         of the site: the value of the view, else the one of the default scope
         if the product is on the website of the view (R-P6)."""
         websites = set((site_product.website_ids or "").split(","))
+        now = fields.Datetime.now()
         wanted = {}
         for view in views:
             found = []
@@ -130,7 +131,14 @@ class MagentoBackend(models.Model):
                 if own is None and str(view.website_id) in websites:
                     own = rows.get(DEFAULT_STORE)
                 found.append(own)
-            wanted[view] = tuple(found)
+            price, promotion = found
+            if promotion is not None:
+                promotion_price, _start, end = promotion
+                if end and end < now:
+                    promotion = None  # over: removed (Q4)
+                elif price is not None and promotion_price >= price:
+                    promotion = None  # Magento sells at the lower of the two
+            wanted[view] = (price, promotion)
         return wanted
 
     def _magento_index_prices(self, base, special):

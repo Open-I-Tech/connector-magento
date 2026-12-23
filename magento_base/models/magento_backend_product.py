@@ -143,15 +143,30 @@ class MagentoBackend(models.Model):
         product = backend.env["product.product"].browse(product_id).exists()
         if not product:
             return "gone"
+        lang = backend._magento_people_lang()
+        if lang:
+            backend = backend.with_context(lang=lang)
+            product = product.with_context(lang=lang)
         backend._magento_lock_product(product)
         sku = product.default_code
+        if not sku:
+            backend._magento_tell_product(
+                product,
+                backend.env._(
+                    "The article %(name)s has no internal reference: the site "
+                    "finds a product by it. Fill it in, then click « Create on "
+                    "Magento » again.",
+                    name=product.display_name,
+                ),
+            )
+            return "refused"
         try:
             found = backend._magento_find_product(sku)
             if found:
                 backend._magento_link_product(product, found)
                 backend._magento_tell_product(
                     product,
-                    self.env._(
+                    backend.env._(
                         "The reference %(sku)s already exists on the site "
                         "%(site)s: the article is linked to it, nothing was "
                         "written on the site.",
@@ -172,7 +187,7 @@ class MagentoBackend(models.Model):
             if backend._magento_last_try():
                 backend._magento_tell_product(
                     product,
-                    self.env._(
+                    backend.env._(
                         "The site %(site)s is not available: the article "
                         "%(sku)s is not created. Click « Create on Magento » "
                         "again later.",
@@ -191,7 +206,7 @@ class MagentoBackend(models.Model):
         except MagentoDataError as exc:
             backend._magento_tell_product(
                 product,
-                self.env._(
+                backend.env._(
                     "The site %(site)s refused to create the article %(sku)s: "
                     "%(error)s. Correct the article or the site, then click "
                     "« Create on Magento » again.",
@@ -204,7 +219,7 @@ class MagentoBackend(models.Model):
             return "refused"
         backend._magento_tell_product(
             product,
-            self.env._(
+            backend.env._(
                 "The article %(sku)s is created on the site %(site)s, disabled: "
                 "the Magento team completes and publishes it.",
                 sku=sku,

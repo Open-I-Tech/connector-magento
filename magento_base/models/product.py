@@ -89,10 +89,11 @@ class ProductPricelistItem(models.Model):
         string="Read from the Magento view",
         ondelete="cascade",
         readonly=True,
+        copy=False,
         index="btree_not_null",
         help="Store view of the Magento site whose price this rule holds. "
-        "Written every night by the reading of the prices of the site: a "
-        "change made here is overwritten at the next reading. Empty: a rule "
+        "Written by the reading of the prices of the site: a change made here "
+        "is overwritten at the next reading. Empty: a rule "
         "entered by hand, which the reading leaves alone.",
     )
     magento_product_id = fields.Many2one(
@@ -100,6 +101,7 @@ class ProductPricelistItem(models.Model):
         string="Product of the site",
         ondelete="cascade",
         readonly=True,
+        copy=False,
         index="btree_not_null",
         help="Product of the Magento site whose price this rule holds.",
     )
@@ -111,6 +113,7 @@ class ProductPricelistItem(models.Model):
         ],
         string="Kind of rule of the site",
         readonly=True,
+        copy=False,
         help="Price of the site: the price of the article on the site. "
         "Promotion of the site: the promotion, between its dates. Without "
         "price on the site: the last rule of the pricelist, which leaves at 0 "

@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0-20261112\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-23 07:38+0000\n"
-"PO-Revision-Date: 2026-12-23 07:38+0000\n"
+"POT-Creation-Date: 2026-12-23 07:57+0000\n"
+"PO-Revision-Date: 2026-12-23 07:57+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -314,6 +314,14 @@ msgid "Has Message"
 msgstr ""
 
 #. module: magento_base
+#: model:ir.model.fields,help:magento_base.field_magento_flow__silence_delay
+msgid ""
+"Hours without a successful pass before the silence alert of this flow. 0: "
+"the delay set on the site. A flow that passes once a night has more than a "
+"day."
+msgstr ""
+
+#. module: magento_base
 #: model:ir.model.fields,field_description:magento_base.field_magento_backend__id
 #: model:ir.model.fields,field_description:magento_base.field_magento_flow__id
 #: model:ir.model.fields,field_description:magento_base.field_magento_flow_alert__id
@@ -533,7 +541,8 @@ msgstr ""
 #: model:ir.model.fields,help:magento_base.field_magento_store_view__pricelist_id
 msgid ""
 "Native pricelist that receives the prices and the promotions of this store "
-"view, read every night. Empty: the prices of this view are not read."
+"view, at each reading of the prices of the site. Empty: the prices of this "
+"view are not read."
 msgstr ""
 
 #. module: magento_base
@@ -672,6 +681,19 @@ msgstr ""
 msgid ""
 "Only the people who keep the articles (group « Products / Create ») may "
 "create an article on Magento."
+msgstr ""
+
+#. module: magento_base
+#: model:ir.model.fields,field_description:magento_base.field_magento_backend__media_path
+msgid "Path of the media"
+msgstr ""
+
+#. module: magento_base
+#: model:ir.model.fields,help:magento_base.field_magento_backend__media_path
+msgid ""
+"Path, after the address of the site, of the images of the catalogue: the "
+"main image of a product is read at this path followed by the file the site "
+"gives. Given by the Magento team."
 msgstr ""
 
 #. module: magento_base
@@ -821,6 +843,7 @@ msgstr ""
 
 #. module: magento_base
 #: model:ir.model.fields,field_description:magento_base.field_magento_backend__silence_delay
+#: model:ir.model.fields,field_description:magento_base.field_magento_flow__silence_delay
 msgid "Silence alert after (hours)"
 msgstr ""
 
@@ -855,10 +878,9 @@ msgstr ""
 #. module: magento_base
 #: model:ir.model.fields,help:magento_base.field_product_pricelist_item__magento_store_view_id
 msgid ""
-"Store view of the Magento site whose price this rule holds. Written every "
-"night by the reading of the prices of the site: a change made here is "
-"overwritten at the next reading. Empty: a rule entered by hand, which the "
-"reading leaves alone."
+"Store view of the Magento site whose price this rule holds. Written by the "
+"reading of the prices of the site: a change made here is overwritten at the "
+"next reading. Empty: a rule entered by hand, which the reading leaves alone."
 msgstr ""
 
 #. module: magento_base
@@ -946,6 +968,7 @@ msgstr ""
 
 #. module: magento_base
 #. odoo-python
+#: code:addons/magento_base/models/magento_backend_product.py:0
 #: code:addons/magento_base/models/product.py:0
 msgid ""
 "The article %(name)s has no internal reference: the site finds a product by "
@@ -1008,6 +1031,15 @@ msgstr ""
 
 #. module: magento_base
 #. odoo-python
+#: code:addons/magento_base/models/magento_backend_image.py:0
+msgid ""
+"The site %(site)s finds none of the first main images asked: the path of the"
+" media is probably wrong. Check « Path of the media » on the site; no image "
+"was marked as read."
+msgstr ""
+
+#. module: magento_base
+#. odoo-python
 #: code:addons/magento_base/models/magento_backend_product.py:0
 msgid ""
 "The site %(site)s is not available: the article %(sku)s is not created. "
@@ -1016,10 +1048,28 @@ msgstr ""
 
 #. module: magento_base
 #. odoo-python
+#: code:addons/magento_base/models/magento_backend_image.py:0
+msgid ""
+"The site %(site)s is not available: the main images of the products are not "
+"read. They are read again after the next reading of the products of the "
+"site."
+msgstr ""
+
+#. module: magento_base
+#. odoo-python
 #: code:addons/magento_base/models/magento_backend_product.py:0
 msgid ""
 "The site %(site)s refused to create the article %(sku)s: %(error)s. Correct "
 "the article or the site, then click « Create on Magento » again."
+msgstr ""
+
+#. module: magento_base
+#. odoo-python
+#: code:addons/magento_base/models/magento_backend_image.py:0
+msgid ""
+"The site %(site)s refuses its images to Odoo: no main image is read. Ask the"
+" Magento team to let the server of Odoo read the media; they are read again "
+"after the next reading of the products of the site."
 msgstr ""
 
 #. module: magento_base

@@ -3,9 +3,11 @@
 changes, never sent back; the description is never read."""
 
 import base64
+from unittest import mock
 
 from odoo.tests import tagged
 
+from odoo.addons.queue_job.exception import RetryableJobError
 from odoo.addons.queue_job.tests.common import trap_jobs
 
 from .common import FakeResponse, MagentoCase, fake_site
@@ -188,3 +190,92 @@ class TestImage(MagentoCase):
             self.backend.with_context(magento_image_budget=2)._magento_read_images()
         self.assertEqual(len(site.calls), 2)
         trap.assert_jobs_count(1, only=self.backend._magento_read_images)
+
+    # -- Review 1 ------------------------------------------------------------
+
+    def _robot(self):
+        robot = self.env["res.users"].create(
+            {"name": "Magento robot (image)", "login": "magento_image_robot"}
+        )
+        self.backend.user_id = robot
+        return robot
+
+    def test_the_task_runs_under_the_technical_user(self):
+        """Pitfall 256.2: the technical user reads nothing of Odoo."""
+        robot = self._robot()
+        self._read_products(item(7837, "004383", media=[entry("/s/t/store.jpg")]))
+        self.env.flush_all()
+        with fake_site(ImageResponse(PIXEL)):
+            self.backend.with_user(robot)._magento_read_images()
+        self.assertTrue(self.hook.image_1920)
+
+    def test_r_g5_an_access_refused_stops_and_marks_nothing(self):
+        self._read_products(item(7837, "004383", media=[entry("/s/t/store.jpg")]))
+        self.registry_enter_test_mode()
+        site = self._read_images(FakeResponse(403, {}))
+        self.assertEqual(len(site.calls), 1)
+        self.assertFalse(self._link().image_file)
+        alerts = self.backend.message_ids.filtered(
+            lambda m: self.manager.partner_id in m.partner_ids
+        )
+        self.assertEqual(len(alerts), 1)
+        self.assertIn("403", alerts[0].body)
+
+    def test_a_wrong_path_of_the_media_marks_nothing(self):
+        """Three images not found in a row from the start of a task: the path
+        of the media is wrong, not the images."""
+        Product = self.env["product.product"]
+        items = []
+        for index in range(4):
+            Product.create({"name": f"P{index}", "default_code": f"P{index}"})
+            items.append(
+                item(100 + index, f"P{index}", media=[entry(f"/p/{index}.jpg")])
+            )
+        self._read_products(*items)
+        self.registry_enter_test_mode()
+        site = self._read_images(*[FakeResponse(404, {})] * 4)
+        self.assertEqual(len(site.calls), 3)
+        links = self.env["magento.product"].search(
+            [("sku", "in", ["P0", "P1", "P2", "P3"])]
+        )
+        self.assertFalse(any(links.mapped("image_file")))
+        alerts = self.backend.message_ids.filtered(
+            lambda m: self.manager.partner_id in m.partner_ids
+        )
+        self.assertEqual(len(alerts), 1)
+        self.assertIn("media", alerts[0].body)
+
+    def test_the_path_of_the_media_is_a_setting(self):
+        self.backend.media_path = "/pub/media/catalog/product"
+        self._read_products(item(7837, "004383", media=[entry("/s/t/store.jpg")]))
+        site = self._read_images(ImageResponse(PIXEL))
+        self.assertEqual(
+            site.calls[0]["url"],
+            "https://magento.example.test/pub/media/catalog/product/s/t/store.jpg",
+        )
+
+    def test_after_the_last_try_a_passing_failure_is_told(self):
+        self._read_products(item(7837, "004383", media=[entry("/s/t/store.jpg")]))
+        self.registry_enter_test_mode()
+        delayed = self.backend.with_delay(max_retries=3)._magento_read_images()
+        job = self.env["queue.job"].search([("uuid", "=", delayed.uuid)])
+        job.retry = 2
+        try:
+            with fake_site(FakeResponse(503, {})):
+                self.backend.with_context(job_uuid=job.uuid)._magento_read_images()
+        except RetryableJobError as exc:
+            self.assertIn("503", str(exc))
+        alerts = self.backend.message_ids.filtered(
+            lambda m: self.manager.partner_id in m.partner_ids
+        )
+        self.assertIn("not available", alerts[0].body)
+
+    def test_the_reading_of_the_products_calls_the_hook_of_a_module(self):
+        Backend = type(self.backend)
+        with mock.patch.object(
+            Backend, "_magento_site_products_read", autospec=True
+        ) as hook:
+            self._read_products(item(7837, "004383"))
+            with fake_site(FakeResponse(200, {"items": [], "total_count": 0})):
+                self.env["magento.backend"]._cron_magento_read_site_products()
+        self.assertEqual(hook.call_count, 2)

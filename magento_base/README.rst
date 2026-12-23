@@ -36,7 +36,9 @@ Generic link between Odoo and a Magento 2 site, without the OCA
 ``connector`` framework: settings of the site, a REST client that sorts
 the errors of Magento (data, passing, access), the store views, and the
 flows with the date of their last successful pass and an alert when one
-stays silent.
+stays silent. It also creates a disabled product on the site from an
+article, and reads the prices, the promotions and the main image of the
+products of the site.
 
 The business rules (which orders are imported, what is sent) live in a
 module of the integrator that depends on this one.
@@ -74,6 +76,10 @@ and any call is refused while ``database.is_neutralized`` is set.
 4. *Read the products of the site* lists the products that carry a stock
    and links each one to the article of Odoo of exactly the same
    reference. It runs every night as well.
+5. Give each store view the pricelist that receives its prices (*Store
+   views* tab), and the time zone of the site (dates of the promotions).
+6. *Attribute set of the created products*: the attribute set given by
+   the Magento team to the products created by *Create on Magento*.
 
 Usage
 =====
@@ -89,6 +95,30 @@ flow send every value again.
 
 **Alerts.** ``_magento_alert`` tells the Magento managers what a pass
 met, in a transaction of its own.
+
+**Create on Magento.** The button of the article (group *Products /
+Create*) plans one task per site. The task reads the reference on the
+site: if it exists, the article is only linked to it, nothing is
+written; otherwise the product is created **disabled**, with a
+``url_key`` made of the name and the reference, a price of 0 (the site
+asks one) and the attributes a module adds
+(``_magento_product_create_attributes``). The outcome is written on the
+article.
+
+**Prices.** ``_magento_update_prices`` reads the prices and the
+promotions of a lot of products in two calls
+(``base-prices-information``, ``special-price-information``) and keeps
+them as rules of the pricelist of each store view: a fixed price per
+article, a dated rule per promotion (whole days in the time zone of the
+site), and a last rule « every article: 0 », so that an article that the
+website of the view does not sell comes at 0, to enter. Only the rules
+of the connector are written. *Read the prices* runs it for every
+product; a module may plan it as tasks.
+
+**Images.** The reading of the products of the site keeps the file of
+the main image of each product; a task downloads the images whose file
+changed and puts them on the article. An image is never sent back, the
+description of the site is never read.
 
 Bug Tracker
 ===========

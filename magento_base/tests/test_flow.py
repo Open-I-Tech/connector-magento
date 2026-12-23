@@ -154,3 +154,24 @@ class TestFlow(MagentoCase):
         self.backend.silence_delay = 1
         self._check_at(NOW + timedelta(hours=1, minutes=11))
         self.assertEqual(len(self._alerts()), 1)
+
+    # -- Lot 5: a flow that passes once a night ------------------------------
+
+    def test_a_flow_of_its_own_delay_is_silent_after_it_only(self):
+        """M1 of the review: a nightly flow must not alert two hours after
+        its pass, every day."""
+        nightly = self.backend._magento_flow("nightly", "Nightly", silence_delay=26)
+        self.assertEqual(nightly.silence_delay, 26)
+        nightly.last_success_at = NOW - timedelta(minutes=10)
+        self._check_at(NOW + timedelta(hours=3))
+        self.assertIn("Order import", self._alerts()[0].body)
+        self.assertNotIn("Nightly", self._alerts()[0].body)
+        self._check_at(NOW + timedelta(hours=27))
+        self.assertIn("Nightly", self._alerts()[0].body)
+
+    def test_the_delay_of_a_flow_is_given_at_its_creation_only(self):
+        self.assertFalse(self.flow.silence_delay)
+        self.assertEqual(
+            self.backend._magento_flow("orders", "x", silence_delay=26), self.flow
+        )
+        self.assertFalse(self.flow.silence_delay)

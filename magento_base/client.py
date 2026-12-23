@@ -170,6 +170,10 @@ class MagentoClient:
             return response.content
         if status == 429 or status >= 500:
             raise MagentoTransientError(f"{where}: HTTP {status}", status)
+        if status in AUTH_STATUSES:
+            # The media refused to the server of Odoo (protection of the
+            # site): no image will pass; nothing is wrong with one image.
+            raise MagentoAuthError(f"{where}: HTTP {status}", status)
         raise MagentoDataError(f"{where}: HTTP {status}", status)
 
 

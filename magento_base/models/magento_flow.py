@@ -36,6 +36,12 @@ class MagentoFlow(models.Model):
     name = fields.Char(
         required=True, help="Name of the flow, as it appears in the alerts."
     )
+    silence_delay = fields.Integer(
+        string="Silence alert after (hours)",
+        help="Hours without a successful pass before the silence alert of this "
+        "flow. 0: the delay set on the site. A flow that passes once a night "
+        "has more than a day.",
+    )
     monitor_silence = fields.Boolean(
         string="Alert on silence",
         default=True,
@@ -133,7 +139,7 @@ class MagentoFlow(models.Model):
         )
         due = self.browse()
         for flow in flows:
-            delay = flow.backend_id.silence_delay
+            delay = flow.silence_delay or flow.backend_id.silence_delay
             reference = flow._silence_reference()
             if not delay or not reference:
                 continue

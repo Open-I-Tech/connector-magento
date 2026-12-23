@@ -60,6 +60,7 @@
                             <field name="resend_all_from" />
                             <field name="tz" />
                             <field name="product_attribute_set_id" />
+                            <field name="media_path" />
                         </group>
                     </group>
                     <notebook>
@@ -68,6 +69,7 @@
                                 <list editable="bottom" create="0" delete="0">
                                     <field name="name" />
                                     <field name="monitor_silence" />
+                                    <field name="silence_delay" optional="hide" />
                                     <field name="last_success_at" />
                                     <field name="last_failure_at" />
                                     <field name="last_failure_message" />

@@ -992,13 +992,6 @@ msgid "Main images of the products"
 msgstr "Images principales des produits"
 
 #. module: magento_base
-#: model:ir.model.fields,help:magento_base.field_magento_store_view__pricelist_id
-msgid ""
-"Native pricelist that receives the prices and the promotions of this store "
-"view, read every night. Empty: the prices of this view are not read."
-msgstr "Liste de prix qui reçoit les prix et les promotions de cette vue magasin, lus chaque nuit. Vide : les prix de cette vue ne sont pas lus."
-
-#. module: magento_base
 #. odoo-python
 #: code:addons/magento_base/models/product.py:0
 msgid ""
@@ -1088,15 +1081,6 @@ msgstr "Lue de la vue Magento"
 #: model:ir.model.fields,field_description:magento_base.field_magento_flow__note
 msgid "Remark of the last pass"
 msgstr "Remarque du dernier passage"
-
-#. module: magento_base
-#: model:ir.model.fields,help:magento_base.field_product_pricelist_item__magento_store_view_id
-msgid ""
-"Store view of the Magento site whose price this rule holds. Written every "
-"night by the reading of the prices of the site: a change made here is "
-"overwritten at the next reading. Empty: a rule entered by hand, which the "
-"reading leaves alone."
-msgstr "Vue magasin du site Magento dont cette règle porte le prix. Écrite chaque nuit par la lecture des prix du site : une modification faite ici est écrasée à la lecture suivante. Vide : une règle saisie à la main, que la lecture ne touche pas."
 
 #. module: magento_base
 #. odoo-python
@@ -1205,3 +1189,67 @@ msgstr "Sans prix sur le site : 0, à saisir"
 #: code:addons/magento_base/models/magento_backend_image.py:0
 msgid "not an image (%(type)s)"
 msgstr "pas une image (%(type)s)"
+
+#. module: magento_base
+#: model:ir.model.fields,help:magento_base.field_magento_flow__silence_delay
+msgid ""
+"Hours without a successful pass before the silence alert of this flow. 0: "
+"the delay set on the site. A flow that passes once a night has more than a "
+"day."
+msgstr "Heures sans passage réussi avant l'alerte de silence de ce flux. 0 : le délai réglé sur le site. Un flux qui passe une fois par nuit a plus d'une journée."
+
+#. module: magento_base
+#: model:ir.model.fields,help:magento_base.field_magento_store_view__pricelist_id
+msgid ""
+"Native pricelist that receives the prices and the promotions of this store "
+"view, at each reading of the prices of the site. Empty: the prices of this "
+"view are not read."
+msgstr "Liste de prix qui reçoit les prix et les promotions de cette vue magasin, à chaque lecture des prix du site. Vide : les prix de cette vue ne sont pas lus."
+
+#. module: magento_base
+#: model:ir.model.fields,field_description:magento_base.field_magento_backend__media_path
+msgid "Path of the media"
+msgstr "Chemin des médias"
+
+#. module: magento_base
+#: model:ir.model.fields,help:magento_base.field_magento_backend__media_path
+msgid ""
+"Path, after the address of the site, of the images of the catalogue: the "
+"main image of a product is read at this path followed by the file the site "
+"gives. Given by the Magento team."
+msgstr "Chemin, après l'adresse du site, des images du catalogue : l'image principale d'un produit est lue à ce chemin suivi du fichier que donne le site. Donné par l'équipe Magento."
+
+#. module: magento_base
+#: model:ir.model.fields,help:magento_base.field_product_pricelist_item__magento_store_view_id
+msgid ""
+"Store view of the Magento site whose price this rule holds. Written by the "
+"reading of the prices of the site: a change made here is overwritten at the "
+"next reading. Empty: a rule entered by hand, which the reading leaves alone."
+msgstr "Vue magasin du site Magento dont cette règle porte le prix. Écrite par la lecture des prix du site : une modification faite ici est écrasée à la lecture suivante. Vide : une règle saisie à la main, que la lecture ne touche pas."
+
+#. module: magento_base
+#. odoo-python
+#: code:addons/magento_base/models/magento_backend_image.py:0
+msgid ""
+"The site %(site)s finds none of the first main images asked: the path of the"
+" media is probably wrong. Check « Path of the media » on the site; no image "
+"was marked as read."
+msgstr "Le site %(site)s ne trouve aucune des premières images principales demandées : le chemin des médias est sans doute faux. Vérifier « Chemin des médias » sur le site ; aucune image n'a été marquée comme lue."
+
+#. module: magento_base
+#. odoo-python
+#: code:addons/magento_base/models/magento_backend_image.py:0
+msgid ""
+"The site %(site)s is not available: the main images of the products are not "
+"read. They are read again after the next reading of the products of the "
+"site."
+msgstr "Le site %(site)s ne répond pas : les images principales des produits ne sont pas lues. Elles sont relues après la prochaine lecture des produits du site."
+
+#. module: magento_base
+#. odoo-python
+#: code:addons/magento_base/models/magento_backend_image.py:0
+msgid ""
+"The site %(site)s refuses its images to Odoo: no main image is read. Ask the"
+" Magento team to let the server of Odoo read the media; they are read again "
+"after the next reading of the products of the site."
+msgstr "Le site %(site)s refuse ses images à Odoo : aucune image principale n'est lue. Demander à l'équipe Magento de laisser le serveur d'Odoo lire les médias ; elles sont relues après la prochaine lecture des produits du site."

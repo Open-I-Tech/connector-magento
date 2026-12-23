@@ -321,8 +321,12 @@ class MagentoBackend(models.Model):
 
     # --- Flows (R-D1, R-D3) -------------------------------------------------
 
-    def _magento_flow(self, code, name):
+    def _magento_flow(self, code, name, silence_delay=0):
         """Flow of this site with this code, created the first time.
+
+        :param silence_delay: hours without success before the silence alert
+            of this flow, given at its creation only (0: the delay of the
+            site); a flow that passes once a night needs more than two hours
 
         Called by the scheduled pass of the flow, its only writer (see
         magento_flow), under the technical user: read and created as
@@ -332,7 +336,14 @@ class MagentoBackend(models.Model):
         self.ensure_one()
         Flow = self.env["magento.flow"].sudo()
         flow = Flow.search([("backend_id", "=", self.id), ("code", "=", code)], limit=1)
-        return flow or Flow.create({"backend_id": self.id, "code": code, "name": name})
+        return flow or Flow.create(
+            {
+                "backend_id": self.id,
+                "code": code,
+                "name": name,
+                "silence_delay": silence_delay,
+            }
+        )
 
     @api.model
     def _cron_check_silence(self):
@@ -641,6 +652,20 @@ class MagentoBackend(models.Model):
         self._magento_plan_image_reading()
         return unmatched
 
+    def _magento_site_products_read(self):
+        """Hook called after a reading of the products of the site: a module
+        reads then what needs their websites (the prices)."""
+
+    def _magento_people_lang(self):
+        """The language of the texts written by a task, which runs without
+        any: the one of the people told (the first one that has one), else
+        the one of the company."""
+        partners = self.sudo()._magento_alert_recipients()
+        return (
+            next((partner.lang for partner in partners if partner.lang), False)
+            or self.env.company.partner_id.lang
+        )
+
     def _magento_site_product_extra_vals(self, item, extension):
         """What the reading keeps besides the identifiers (lot 5): the
         websites of the product, for its prices (R-P6), and the file of its
@@ -671,6 +696,7 @@ class MagentoBackend(models.Model):
                 raise UserError(backend._magento_error_text(exc)) from exc
             complete = len(items) >= total
             unmatched = backend._magento_link_site_products(items, archive=complete)
+            backend._magento_site_products_read()
             message = self.env._(
                 "%(count)s products read on the site %(site)s.",
                 count=len(items),
@@ -706,6 +732,7 @@ class MagentoBackend(models.Model):
                 )
                 continue
             backend._magento_link_site_products(items, archive=len(items) >= total)
+            backend._magento_site_products_read()
 
     # --- Alerts of a pass (R-G5) --------------------------------------------
 
