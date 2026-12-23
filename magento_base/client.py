@@ -144,6 +144,34 @@ class MagentoClient:
         # know; sending it again changes nothing.
         raise MagentoDataError(message, status, _magento_message(response))
 
+    def download(self, url):
+        """Download a public file of the site (an image of the catalog):
+        without the token, which the media of the site do not ask; return its
+        content. Any refusal is a data error, a passing failure is retried."""
+        started = time.monotonic()
+        where = "GET media"
+        try:
+            response = requests.request(
+                "GET", url, headers={"Accept": "*/*"}, timeout=self.timeout
+            )
+        except requests.Timeout as exc:
+            _logger.warning("Magento %s: time out after %ss", where, self.timeout)
+            raise MagentoTransientError(f"{where}: no answer in time") from exc
+        except requests.RequestException as exc:
+            _logger.warning("Magento %s: %s", where, type(exc).__name__)
+            raise MagentoTransientError(
+                f"{where}: site unreachable ({type(exc).__name__})"
+            ) from exc
+        status = response.status_code
+        _logger.info(
+            "Magento %s: HTTP %s in %.2fs", where, status, time.monotonic() - started
+        )
+        if 200 <= status < 300:
+            return response.content
+        if status == 429 or status >= 500:
+            raise MagentoTransientError(f"{where}: HTTP {status}", status)
+        raise MagentoDataError(f"{where}: HTTP {status}", status)
+
 
 @contextlib.contextmanager
 def magento_job_errors():

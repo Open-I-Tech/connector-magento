@@ -15,3 +15,7 @@ any call is refused while `database.is_neutralized` is set.
 4. *Read the products of the site* lists the products that carry a stock and
    links each one to the article of Odoo of exactly the same reference. It runs
    every night as well.
+5. Give each store view the pricelist that receives its prices (*Store
+   views* tab), and the time zone of the site (dates of the promotions).
+6. *Attribute set of the created products*: the attribute set given by the
+   Magento team to the products created by *Create on Magento*.

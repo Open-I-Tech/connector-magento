@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0-20261112\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-22 14:01+0000\n"
-"PO-Revision-Date: 2026-12-22 14:01+0000\n"
+"POT-Creation-Date: 2026-12-23 07:38+0000\n"
+"PO-Revision-Date: 2026-12-23 07:38+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -158,6 +158,11 @@ msgid "Attachment Count"
 msgstr ""
 
 #. module: magento_base
+#: model:ir.model.fields,field_description:magento_base.field_magento_backend__product_attribute_set_id
+msgid "Attribute set of the created products"
+msgstr ""
+
+#. module: magento_base
 #: model_terms:ir.ui.view,arch_db:magento_base.magento_backend_view_form
 msgid ""
 "Calls the site once, with the token of the server configuration, and tells "
@@ -183,6 +188,11 @@ msgid "Configuration"
 msgstr ""
 
 #. module: magento_base
+#: model_terms:ir.ui.view,arch_db:magento_base.product_template_form_view_magento
+msgid "Create on Magento"
+msgstr ""
+
+#. module: magento_base
 #: model:ir.model.fields,field_description:magento_base.field_magento_backend__create_uid
 #: model:ir.model.fields,field_description:magento_base.field_magento_flow__create_uid
 #: model:ir.model.fields,field_description:magento_base.field_magento_flow_alert__create_uid
@@ -200,6 +210,22 @@ msgstr ""
 #: model:ir.model.fields,field_description:magento_base.field_magento_sent_value__create_date
 #: model:ir.model.fields,field_description:magento_base.field_magento_store_view__create_date
 msgid "Created on"
+msgstr ""
+
+#. module: magento_base
+#: model_terms:ir.ui.view,arch_db:magento_base.product_template_form_view_magento
+msgid ""
+"Creates the article on the Magento site, disabled (reference, name, weight "
+"and the values Odoo is master of), for the Magento team to complete and "
+"publish. If the reference already exists on the site, the article is only "
+"linked to it: nothing is written on the site. The outcome is written on the "
+"article."
+msgstr ""
+
+#. module: magento_base
+#. odoo-python
+#: code:addons/magento_base/models/magento_backend_product.py:0
+msgid "Creation of the articles"
 msgstr ""
 
 #. module: magento_base
@@ -223,6 +249,9 @@ msgstr ""
 #: model:ir.model.fields,field_description:magento_base.field_magento_product__display_name
 #: model:ir.model.fields,field_description:magento_base.field_magento_sent_value__display_name
 #: model:ir.model.fields,field_description:magento_base.field_magento_store_view__display_name
+#: model:ir.model.fields,field_description:magento_base.field_product_pricelist_item__display_name
+#: model:ir.model.fields,field_description:magento_base.field_product_product__display_name
+#: model:ir.model.fields,field_description:magento_base.field_product_template__display_name
 msgid "Display Name"
 msgstr ""
 
@@ -239,6 +268,21 @@ msgstr ""
 msgid ""
 "Everything will be sent again to the site at the next pass of each flow "
 "(within 15 minutes)."
+msgstr ""
+
+#. module: magento_base
+#: model:ir.model.fields,help:magento_base.field_magento_product__image_file
+msgid ""
+"File of the main image last put on the article, or last tried if the site "
+"could not give it. When the image of the site changes, it is read again."
+msgstr ""
+
+#. module: magento_base
+#: model:ir.model.fields,help:magento_base.field_magento_product__image_file_site
+msgid ""
+"File of the main image of the product on the site, read with the products of"
+" the site. Empty: the site has no main image; the image of the article stays"
+" as it is."
 msgstr ""
 
 #. module: magento_base
@@ -276,6 +320,9 @@ msgstr ""
 #: model:ir.model.fields,field_description:magento_base.field_magento_product__id
 #: model:ir.model.fields,field_description:magento_base.field_magento_sent_value__id
 #: model:ir.model.fields,field_description:magento_base.field_magento_store_view__id
+#: model:ir.model.fields,field_description:magento_base.field_product_pricelist_item__id
+#: model:ir.model.fields,field_description:magento_base.field_product_product__id
+#: model:ir.model.fields,field_description:magento_base.field_product_template__id
 msgid "ID"
 msgstr ""
 
@@ -303,6 +350,11 @@ msgstr ""
 #. module: magento_base
 #: model:ir.model.fields,field_description:magento_base.field_magento_sent_value__key
 msgid "Key"
+msgstr ""
+
+#. module: magento_base
+#: model:ir.model.fields,field_description:magento_base.field_product_pricelist_item__magento_price_kind
+msgid "Kind of rule of the site"
 msgstr ""
 
 #. module: magento_base
@@ -423,6 +475,22 @@ msgid "Magento: read the products of the sites"
 msgstr ""
 
 #. module: magento_base
+#: model:ir.model.fields,field_description:magento_base.field_magento_product__image_file_site
+msgid "Main image on the site"
+msgstr ""
+
+#. module: magento_base
+#: model:ir.model.fields,field_description:magento_base.field_magento_product__image_file
+msgid "Main image read"
+msgstr ""
+
+#. module: magento_base
+#. odoo-python
+#: code:addons/magento_base/models/magento_backend_image.py:0
+msgid "Main images of the products"
+msgstr ""
+
+#. module: magento_base
 #: model:ir.model.fields,field_description:magento_base.field_magento_backend__message_has_error
 msgid "Message Delivery error"
 msgstr ""
@@ -459,6 +527,21 @@ msgstr ""
 #. module: magento_base
 #: model:ir.model.fields,help:magento_base.field_magento_store_view__name
 msgid "Name of the store view on the site, read from it."
+msgstr ""
+
+#. module: magento_base
+#: model:ir.model.fields,help:magento_base.field_magento_store_view__pricelist_id
+msgid ""
+"Native pricelist that receives the prices and the promotions of this store "
+"view, read every night. Empty: the prices of this view are not read."
+msgstr ""
+
+#. module: magento_base
+#. odoo-python
+#: code:addons/magento_base/models/product.py:0
+msgid ""
+"No Magento site has an address: nothing can be created. Ask the dev service "
+"to fill in « Site address » on the site."
 msgstr ""
 
 #. module: magento_base
@@ -524,6 +607,14 @@ msgid "Number of the Magento website the store view belongs to."
 msgstr ""
 
 #. module: magento_base
+#: model:ir.model.fields,help:magento_base.field_magento_backend__product_attribute_set_id
+msgid ""
+"Number of the attribute set (attribute_set_id) given on the site to a "
+"product created by « Create on Magento ». Given by the Magento team; 4 is "
+"the default set of Magento."
+msgstr ""
+
+#. module: magento_base
 #: model:ir.model.fields,help:magento_base.field_magento_product__magento_id
 msgid "Number of the product in Magento."
 msgstr ""
@@ -555,6 +646,14 @@ msgid ""
 msgstr ""
 
 #. module: magento_base
+#: model:ir.model.fields,help:magento_base.field_magento_product__website_ids
+msgid ""
+"Numbers of the Magento websites that sell the product, read with the "
+"products of the site. A store view of another website has no price for it: "
+"the pricelist of that view leaves it at 0, to enter."
+msgstr ""
+
+#. module: magento_base
 #. odoo-python
 #: code:addons/magento_base/models/magento_backend.py:0
 msgid ""
@@ -568,10 +667,72 @@ msgid "On the Magento site, press « Read the products of the site »."
 msgstr ""
 
 #. module: magento_base
+#. odoo-python
+#: code:addons/magento_base/models/product.py:0
+msgid ""
+"Only the people who keep the articles (group « Products / Create ») may "
+"create an article on Magento."
+msgstr ""
+
+#. module: magento_base
+#: model:ir.model.fields.selection,name:magento_base.selection__product_pricelist_item__magento_price_kind__base
+msgid "Price of the site"
+msgstr ""
+
+#. module: magento_base
+#: model:ir.model.fields,help:magento_base.field_product_pricelist_item__magento_price_kind
+msgid ""
+"Price of the site: the price of the article on the site. Promotion of the "
+"site: the promotion, between its dates. Without price on the site: the last "
+"rule of the pricelist, which leaves at 0 an article that the site of the "
+"view does not sell."
+msgstr ""
+
+#. module: magento_base
+#: model:ir.model.fields,field_description:magento_base.field_magento_store_view__pricelist_id
+msgid "Pricelist"
+msgstr ""
+
+#. module: magento_base
+#: model:ir.model,name:magento_base.model_product_pricelist_item
+msgid "Pricelist Rule"
+msgstr ""
+
+#. module: magento_base
+#: model:ir.model,name:magento_base.model_product_template
+msgid "Product"
+msgstr ""
+
+#. module: magento_base
+#: model:ir.model,name:magento_base.model_product_product
+msgid "Product Variant"
+msgstr ""
+
+#. module: magento_base
+#: model:ir.model.fields,help:magento_base.field_product_pricelist_item__magento_product_id
+msgid "Product of the Magento site whose price this rule holds."
+msgstr ""
+
+#. module: magento_base
+#: model:ir.model.fields,field_description:magento_base.field_product_pricelist_item__magento_product_id
+msgid "Product of the site"
+msgstr ""
+
+#. module: magento_base
 #: model:ir.actions.act_window,name:magento_base.magento_product_action
 #: model:ir.model.fields,field_description:magento_base.field_magento_backend__site_product_ids
 #: model:ir.ui.menu,name:magento_base.menu_magento_product
 msgid "Products of the site"
+msgstr ""
+
+#. module: magento_base
+#: model:ir.model.fields.selection,name:magento_base.selection__product_pricelist_item__magento_price_kind__special
+msgid "Promotion of the site"
+msgstr ""
+
+#. module: magento_base
+#: model:ir.model.fields,field_description:magento_base.field_product_pricelist_item__magento_store_view_id
+msgid "Read from the Magento view"
 msgstr ""
 
 #. module: magento_base
@@ -619,6 +780,11 @@ msgstr ""
 #. module: magento_base
 #: model:ir.model.fields,field_description:magento_base.field_magento_sent_value__refused_values
 msgid "Refused Values"
+msgstr ""
+
+#. module: magento_base
+#: model:ir.model.fields,field_description:magento_base.field_magento_flow__note
+msgid "Remark of the last pass"
 msgstr ""
 
 #. module: magento_base
@@ -684,6 +850,15 @@ msgstr ""
 #. module: magento_base
 #: model:ir.model.fields,field_description:magento_base.field_magento_product__stock_item_id
 msgid "Stock item on the site"
+msgstr ""
+
+#. module: magento_base
+#: model:ir.model.fields,help:magento_base.field_product_pricelist_item__magento_store_view_id
+msgid ""
+"Store view of the Magento site whose price this rule holds. Written every "
+"night by the reading of the prices of the site: a change made here is "
+"overwritten at the next reading. Empty: a rule entered by hand, which the "
+"reading leaves alone."
 msgstr ""
 
 #. module: magento_base
@@ -771,8 +946,80 @@ msgstr ""
 
 #. module: magento_base
 #. odoo-python
+#: code:addons/magento_base/models/product.py:0
+msgid ""
+"The article %(name)s has no internal reference: the site finds a product by "
+"it. Fill it in, then click « Create on Magento » again."
+msgstr ""
+
+#. module: magento_base
+#. odoo-python
+#: code:addons/magento_base/models/product.py:0
+msgid ""
+"The article %(name)s has several variants: open the variant to create, then "
+"click « Create on Magento » on it."
+msgstr ""
+
+#. module: magento_base
+#. odoo-python
+#: code:addons/magento_base/models/magento_backend_product.py:0
+msgid ""
+"The article %(sku)s is created on the site %(site)s, disabled: the Magento "
+"team completes and publishes it."
+msgstr ""
+
+#. module: magento_base
+#. odoo-python
+#: code:addons/magento_base/models/magento_backend_product.py:0
+msgid ""
+"The creation of an article on the site %(site)s failed. The article says why"
+" and what to do."
+msgstr ""
+
+#. module: magento_base
+#. odoo-python
+#: code:addons/magento_base/models/product.py:0
+msgid ""
+"The creation on Magento is planned: its outcome will be written on the "
+"article within a few minutes."
+msgstr ""
+
+#. module: magento_base
+#. odoo-python
+#: code:addons/magento_base/models/magento_backend_product.py:0
+msgid ""
+"The reference %(sku)s already exists on the site %(site)s: the article is "
+"linked to it, nothing was written on the site."
+msgstr ""
+
+#. module: magento_base
+#. odoo-python
 #: code:addons/magento_base/models/magento_backend.py:0
 msgid "The site %(site)s answers: %(count)s store views."
+msgstr ""
+
+#. module: magento_base
+#. odoo-python
+#: code:addons/magento_base/models/magento_backend_image.py:0
+msgid ""
+"The site %(site)s could not give the main image of these products. Check the"
+" image of each on the site; it is read again when its file changes."
+msgstr ""
+
+#. module: magento_base
+#. odoo-python
+#: code:addons/magento_base/models/magento_backend_product.py:0
+msgid ""
+"The site %(site)s is not available: the article %(sku)s is not created. "
+"Click « Create on Magento » again later."
+msgstr ""
+
+#. module: magento_base
+#. odoo-python
+#: code:addons/magento_base/models/magento_backend_product.py:0
+msgid ""
+"The site %(site)s refused to create the article %(sku)s: %(error)s. Correct "
+"the article or the site, then click « Create on Magento » again."
 msgstr ""
 
 #. module: magento_base
@@ -806,6 +1053,19 @@ msgid ""
 "site (section [magento_backend.<technical name>], key token). The token "
 "itself is never shown. Not ticked: Odoo calls nothing on this site; ask the "
 "administrator of the server."
+msgstr ""
+
+#. module: magento_base
+#: model:ir.model.fields,help:magento_base.field_magento_backend__tz
+msgid ""
+"Time zone in which the site gives the dates of its promotions: a promotion "
+"from the 10th to the 15th runs from the 10th at 0:00 to the 15th at 23:59 of"
+" this zone."
+msgstr ""
+
+#. module: magento_base
+#: model:ir.model.fields,field_description:magento_base.field_magento_backend__tz
+msgid "Time zone of the site"
 msgstr ""
 
 #. module: magento_base
@@ -846,8 +1106,20 @@ msgid "Website identifier"
 msgstr ""
 
 #. module: magento_base
+#: model:ir.model.fields,field_description:magento_base.field_magento_product__website_ids
+msgid "Websites on the site"
+msgstr ""
+
+#. module: magento_base
 #: model:ir.model.fields,help:magento_base.field_magento_flow__last_failure_message
 msgid "What the last failed pass met, as the site or Odoo said it."
+msgstr ""
+
+#. module: magento_base
+#: model:ir.model.fields,help:magento_base.field_magento_flow__note
+msgid ""
+"What the last pass left aside without failing (for instance a store view "
+"without pricelist). Written by the pass itself."
 msgstr ""
 
 #. module: magento_base
@@ -901,6 +1173,11 @@ msgid "Without article in Odoo"
 msgstr ""
 
 #. module: magento_base
+#: model:ir.model.fields.selection,name:magento_base.selection__product_pricelist_item__magento_price_kind__empty
+msgid "Without price on the site: 0, to enter"
+msgstr ""
+
+#. module: magento_base
 #: model:ir.model.fields,field_description:magento_base.field_magento_backend__x_token_env_is_editable
 msgid "X Token Env Is Editable"
 msgstr ""
@@ -920,6 +1197,12 @@ msgstr ""
 #. odoo-python
 #: code:addons/magento_base/models/magento_flow.py:0
 msgid "never successful"
+msgstr ""
+
+#. module: magento_base
+#. odoo-python
+#: code:addons/magento_base/models/magento_backend_image.py:0
+msgid "not an image (%(type)s)"
 msgstr ""
 
 #. module: magento_base

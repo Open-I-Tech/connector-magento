@@ -5,3 +5,6 @@ from . import test_neutralize
 from . import test_sent_value
 from . import test_site_product
 from . import test_alert
+from . import test_product_create
+from . import test_prices
+from . import test_image

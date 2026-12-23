@@ -41,6 +41,24 @@ class MagentoProduct(models.Model):
         help="Number of the stock line of the product in Magento, needed to "
         "write its stock. Empty: Odoo reads it from the site before writing.",
     )
+    website_ids = fields.Char(
+        string="Websites on the site",
+        help="Numbers of the Magento websites that sell the product, read "
+        "with the products of the site. A store view of another website has "
+        "no price for it: the pricelist of that view leaves it at 0, to enter.",
+    )
+    image_file_site = fields.Char(
+        string="Main image on the site",
+        help="File of the main image of the product on the site, read with "
+        "the products of the site. Empty: the site has no main image; the "
+        "image of the article stays as it is.",
+    )
+    image_file = fields.Char(
+        string="Main image read",
+        help="File of the main image last put on the article, or last tried "
+        "if the site could not give it. When the image of the site changes, "
+        "it is read again.",
+    )
     active = fields.Boolean(
         default=True,
         help="Not ticked: the product was not found on the site at the last "

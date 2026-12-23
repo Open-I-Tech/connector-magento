@@ -62,6 +62,13 @@ class MagentoFlow(models.Model):
         copy=False,
         help="What the last failed pass met, as the site or Odoo said it.",
     )
+    note = fields.Char(
+        string="Remark of the last pass",
+        readonly=True,
+        copy=False,
+        help="What the last pass left aside without failing (for instance a "
+        "store view without pricelist). Written by the pass itself.",
+    )
     alert_ids = fields.One2many("magento.flow.alert", "flow_id")
     silence_alert_at = fields.Datetime(
         string="Silence alert sent",
@@ -79,8 +86,13 @@ class MagentoFlow(models.Model):
         for flow in self:
             flow.silence_alert_at = flow.sudo().alert_ids[:1].alerted_at
 
-    def _record_success(self):
-        self.sudo().write({"last_success_at": fields.Datetime.now()})
+    def _record_success(self, note=None):
+        """:param note: what the pass left aside without failing (False: none);
+        None leaves the remark as the pass wrote it"""
+        vals = {"last_success_at": fields.Datetime.now()}
+        if note is not None:
+            vals["note"] = note
+        self.sudo().write(vals)
 
     def _record_failure(self, message):
         self.sudo().write(

@@ -5,8 +5,9 @@
 {
     "name": "Magento Base",
     "summary": "Generic link to a Magento 2 site: settings, REST client, "
-    "store views, flows and their silence alert, on queue_job",
-    "version": "19.0.1.1.0",
+    "store views, flows and their silence alert, products created on the "
+    "site, prices and images read from it, on queue_job",
+    "version": "19.0.1.2.0",
     "category": "Connector",
     "author": "Open-I-Tech",
     "website": "https://github.com/OCA/connector-magento",
@@ -23,5 +24,6 @@
         "views/magento_backend_views.xml",
         "views/magento_product_views.xml",
         "views/magento_menus.xml",
+        "views/product_views.xml",
     ],
 }

@@ -15,3 +15,11 @@ UPDATE ir_cron
          WHERE module = 'magento_base'
            AND model = 'ir.cron'
        );
+
+-- Lot 5: no creation of article, no reading of image planned by the
+-- production runs on a copy.
+UPDATE queue_job
+   SET state = 'cancelled'
+ WHERE state IN ('pending', 'enqueued', 'wait_dependencies', 'started', 'failed')
+   AND model_name = 'magento.backend'
+   AND method_name IN ('_magento_create_product', '_magento_read_images');

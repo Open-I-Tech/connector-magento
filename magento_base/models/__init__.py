@@ -3,3 +3,7 @@ from . import magento_store_view
 from . import magento_flow
 from . import magento_product
 from . import magento_sent_value
+from . import magento_backend_product
+from . import magento_backend_price
+from . import magento_backend_image
+from . import product

@@ -10,6 +10,9 @@
                 <field name="type_id" optional="hide" />
                 <field name="magento_id" optional="hide" />
                 <field name="stock_item_id" optional="hide" />
+                <field name="website_ids" optional="hide" />
+                <field name="image_file_site" optional="hide" />
+                <field name="image_file" optional="hide" />
                 <field name="active" column_invisible="1" />
             </list>
         </field>

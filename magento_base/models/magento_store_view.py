@@ -26,6 +26,14 @@ class MagentoStoreView(models.Model):
         string="Website identifier",
         help="Number of the Magento website the store view belongs to.",
     )
+    pricelist_id = fields.Many2one(
+        "product.pricelist",
+        string="Pricelist",
+        ondelete="set null",
+        help="Native pricelist that receives the prices and the promotions of "
+        "this store view, read every night. Empty: the prices of this view are "
+        "not read.",
+    )
     active = fields.Boolean(
         default=True,
         help="Not ticked: the store view stays listed but is no longer used.",
@@ -35,3 +43,9 @@ class MagentoStoreView(models.Model):
         "unique(backend_id, magento_id)",
         "A store view of a site is listed only once.",
     )
+
+    def _magento_pricelist(self):
+        """The pricelist that receives the prices of this view (R-P5); a
+        module may take it elsewhere (the sales channel of the view)."""
+        self.ensure_one()
+        return self.pricelist_id

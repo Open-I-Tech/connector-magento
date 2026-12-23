@@ -542,8 +542,11 @@ class MagentoBackend(models.Model):
                     "searchCriteria[sortOrders][0][direction]": "ASC",
                     "searchCriteria[pageSize]": size,
                     "searchCriteria[currentPage]": current,
+                    # Lot 5: the websites of the product (R-P6) and its
+                    # gallery (R-P7); never its description.
                     "fields": "items[id,sku,type_id,extension_attributes"
-                    "[stock_item[item_id]]],total_count",
+                    "[website_ids,stock_item[item_id]],"
+                    "media_gallery_entries[file,types,disabled]],total_count",
                 },
             )
             answer = answer if isinstance(answer, dict) else {}
@@ -591,9 +594,8 @@ class MagentoBackend(models.Model):
             product = found[0] if len(found) == 1 else self.env["product.product"]
             if not product:
                 unmatched.append(sku)
-            stock_item = (item.get("extension_attributes") or {}).get(
-                "stock_item"
-            ) or {}
+            extension = item.get("extension_attributes") or {}
+            stock_item = extension.get("stock_item") or {}
             vals = {
                 "product_id": product.id,
                 "magento_id": item.get("id") or 0,
@@ -601,6 +603,7 @@ class MagentoBackend(models.Model):
                 "stock_item_id": stock_item.get("item_id") or 0,
                 "active": True,
             }
+            vals.update(self._magento_site_product_extra_vals(item, extension))
             link = existing.get(sku)
             if link:
                 seen.add(link.id)
@@ -624,7 +627,26 @@ class MagentoBackend(models.Model):
         )
         if archive and gone:
             gone.write({"active": False})
+        # R-P7: the images that changed are downloaded by tasks of their own.
+        self._magento_plan_image_reading()
         return unmatched
+
+    def _magento_site_product_extra_vals(self, item, extension):
+        """What the reading keeps besides the identifiers (lot 5): the
+        websites of the product, for its prices (R-P6), and the file of its
+        main image (R-P7). A key the answer does not give is left as it is."""
+        vals = {}
+        if "website_ids" in extension:
+            websites = extension.get("website_ids") or []
+            vals["website_ids"] = (
+                ",".join(str(website) for website in sorted(websites) if website)
+                or False
+            )
+        if "media_gallery_entries" in item:
+            vals["image_file_site"] = self._magento_main_image(
+                item.get("media_gallery_entries")
+            )
+        return vals
 
     def action_magento_read_site_products(self):
         """Read the products of the site and link them to the articles of Odoo

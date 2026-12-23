@@ -928,3 +928,280 @@ msgstr "jamais réussi"
 #: code:addons/magento_base/models/magento_backend.py:0
 msgid "… and %(count)s more."
 msgstr "… et %(count)s de plus."
+
+#. module: magento_base
+#: model:ir.model.fields,field_description:magento_base.field_magento_backend__product_attribute_set_id
+msgid "Attribute set of the created products"
+msgstr "Jeu d'attributs des produits créés"
+
+#. module: magento_base
+#: model_terms:ir.ui.view,arch_db:magento_base.product_template_form_view_magento
+msgid "Create on Magento"
+msgstr "Créer sur Magento"
+
+#. module: magento_base
+#: model_terms:ir.ui.view,arch_db:magento_base.product_template_form_view_magento
+msgid ""
+"Creates the article on the Magento site, disabled (reference, name, weight "
+"and the values Odoo is master of), for the Magento team to complete and "
+"publish. If the reference already exists on the site, the article is only "
+"linked to it: nothing is written on the site. The outcome is written on the "
+"article."
+msgstr "Crée l'article sur le site Magento, désactivé (référence, nom, poids et les valeurs dont Odoo est maître), pour que l'équipe Magento le complète et le publie. Si la référence existe déjà sur le site, l'article y est seulement relié : rien n'est écrit sur le site. Le résultat s'écrit sur l'article."
+
+#. module: magento_base
+#. odoo-python
+#: code:addons/magento_base/models/magento_backend_product.py:0
+msgid "Creation of the articles"
+msgstr "Création des articles"
+
+#. module: magento_base
+#: model:ir.model.fields,help:magento_base.field_magento_product__image_file
+msgid ""
+"File of the main image last put on the article, or last tried if the site "
+"could not give it. When the image of the site changes, it is read again."
+msgstr "Fichier de l'image principale posée en dernier sur l'article, ou essayée en dernier si le site n'a pas pu la donner. Quand l'image du site change, elle est relue."
+
+#. module: magento_base
+#: model:ir.model.fields,help:magento_base.field_magento_product__image_file_site
+msgid ""
+"File of the main image of the product on the site, read with the products of"
+" the site. Empty: the site has no main image; the image of the article stays"
+" as it is."
+msgstr "Fichier de l'image principale du produit sur le site, lu avec les produits du site. Vide : le site n'a pas d'image principale ; l'image de l'article reste telle quelle."
+
+#. module: magento_base
+#: model:ir.model.fields,field_description:magento_base.field_product_pricelist_item__magento_price_kind
+msgid "Kind of rule of the site"
+msgstr "Sorte de règle du site"
+
+#. module: magento_base
+#: model:ir.model.fields,field_description:magento_base.field_magento_product__image_file_site
+msgid "Main image on the site"
+msgstr "Image principale sur le site"
+
+#. module: magento_base
+#: model:ir.model.fields,field_description:magento_base.field_magento_product__image_file
+msgid "Main image read"
+msgstr "Image principale lue"
+
+#. module: magento_base
+#. odoo-python
+#: code:addons/magento_base/models/magento_backend_image.py:0
+msgid "Main images of the products"
+msgstr "Images principales des produits"
+
+#. module: magento_base
+#: model:ir.model.fields,help:magento_base.field_magento_store_view__pricelist_id
+msgid ""
+"Native pricelist that receives the prices and the promotions of this store "
+"view, read every night. Empty: the prices of this view are not read."
+msgstr "Liste de prix qui reçoit les prix et les promotions de cette vue magasin, lus chaque nuit. Vide : les prix de cette vue ne sont pas lus."
+
+#. module: magento_base
+#. odoo-python
+#: code:addons/magento_base/models/product.py:0
+msgid ""
+"No Magento site has an address: nothing can be created. Ask the dev service "
+"to fill in « Site address » on the site."
+msgstr "Aucun site Magento n'a d'adresse : rien ne peut être créé. Demander au service dev de remplir « Adresse du site » sur le site."
+
+#. module: magento_base
+#: model:ir.model.fields,help:magento_base.field_magento_backend__product_attribute_set_id
+msgid ""
+"Number of the attribute set (attribute_set_id) given on the site to a "
+"product created by « Create on Magento ». Given by the Magento team; 4 is "
+"the default set of Magento."
+msgstr "Numéro du jeu d'attributs (attribute_set_id) donné sur le site à un produit créé par « Créer sur Magento ». Donné par l'équipe Magento ; 4 est le jeu par défaut de Magento."
+
+#. module: magento_base
+#: model:ir.model.fields,help:magento_base.field_magento_product__website_ids
+msgid ""
+"Numbers of the Magento websites that sell the product, read with the "
+"products of the site. A store view of another website has no price for it: "
+"the pricelist of that view leaves it at 0, to enter."
+msgstr "Numéros des sites web Magento qui vendent le produit, lus avec les produits du site. Une vue magasin d'un autre site web n'a pas de prix pour lui : la liste de prix de cette vue le laisse à 0, à saisir."
+
+#. module: magento_base
+#. odoo-python
+#: code:addons/magento_base/models/product.py:0
+msgid ""
+"Only the people who keep the articles (group « Products / Create ») may "
+"create an article on Magento."
+msgstr "Seules les personnes qui tiennent les articles (groupe « Produits / Créer ») peuvent créer un article sur Magento."
+
+#. module: magento_base
+#: model:ir.model.fields.selection,name:magento_base.selection__product_pricelist_item__magento_price_kind__base
+msgid "Price of the site"
+msgstr "Prix du site"
+
+#. module: magento_base
+#: model:ir.model.fields,help:magento_base.field_product_pricelist_item__magento_price_kind
+msgid ""
+"Price of the site: the price of the article on the site. Promotion of the "
+"site: the promotion, between its dates. Without price on the site: the last "
+"rule of the pricelist, which leaves at 0 an article that the site of the "
+"view does not sell."
+msgstr "Prix du site : le prix de l'article sur le site. Promotion du site : la promotion, entre ses dates. Sans prix sur le site : la dernière règle de la liste, qui laisse à 0 un article que le site de la vue ne vend pas."
+
+#. module: magento_base
+#: model:ir.model.fields,field_description:magento_base.field_magento_store_view__pricelist_id
+msgid "Pricelist"
+msgstr "Liste de prix"
+
+#. module: magento_base
+#: model:ir.model,name:magento_base.model_product_pricelist_item
+msgid "Pricelist Rule"
+msgstr "Règle de liste de prix"
+
+#. module: magento_base
+#: model:ir.model,name:magento_base.model_product_template
+msgid "Product"
+msgstr "Produit"
+
+#. module: magento_base
+#: model:ir.model,name:magento_base.model_product_product
+msgid "Product Variant"
+msgstr "Variante de produit"
+
+#. module: magento_base
+#: model:ir.model.fields,help:magento_base.field_product_pricelist_item__magento_product_id
+msgid "Product of the Magento site whose price this rule holds."
+msgstr "Produit du site Magento dont cette règle porte le prix."
+
+#. module: magento_base
+#: model:ir.model.fields,field_description:magento_base.field_product_pricelist_item__magento_product_id
+msgid "Product of the site"
+msgstr "Produit du site"
+
+#. module: magento_base
+#: model:ir.model.fields.selection,name:magento_base.selection__product_pricelist_item__magento_price_kind__special
+msgid "Promotion of the site"
+msgstr "Promotion du site"
+
+#. module: magento_base
+#: model:ir.model.fields,field_description:magento_base.field_product_pricelist_item__magento_store_view_id
+msgid "Read from the Magento view"
+msgstr "Lue de la vue Magento"
+
+#. module: magento_base
+#: model:ir.model.fields,field_description:magento_base.field_magento_flow__note
+msgid "Remark of the last pass"
+msgstr "Remarque du dernier passage"
+
+#. module: magento_base
+#: model:ir.model.fields,help:magento_base.field_product_pricelist_item__magento_store_view_id
+msgid ""
+"Store view of the Magento site whose price this rule holds. Written every "
+"night by the reading of the prices of the site: a change made here is "
+"overwritten at the next reading. Empty: a rule entered by hand, which the "
+"reading leaves alone."
+msgstr "Vue magasin du site Magento dont cette règle porte le prix. Écrite chaque nuit par la lecture des prix du site : une modification faite ici est écrasée à la lecture suivante. Vide : une règle saisie à la main, que la lecture ne touche pas."
+
+#. module: magento_base
+#. odoo-python
+#: code:addons/magento_base/models/product.py:0
+msgid ""
+"The article %(name)s has no internal reference: the site finds a product by "
+"it. Fill it in, then click « Create on Magento » again."
+msgstr "L'article %(name)s n'a pas de référence interne : le site trouve un produit par elle. La remplir, puis cliquer de nouveau sur « Créer sur Magento »."
+
+#. module: magento_base
+#. odoo-python
+#: code:addons/magento_base/models/product.py:0
+msgid ""
+"The article %(name)s has several variants: open the variant to create, then "
+"click « Create on Magento » on it."
+msgstr "L'article %(name)s a plusieurs variantes : ouvrir la variante à créer, puis cliquer sur « Créer sur Magento » depuis elle."
+
+#. module: magento_base
+#. odoo-python
+#: code:addons/magento_base/models/magento_backend_product.py:0
+msgid ""
+"The article %(sku)s is created on the site %(site)s, disabled: the Magento "
+"team completes and publishes it."
+msgstr "L'article %(sku)s est créé sur le site %(site)s, désactivé : l'équipe Magento le complète et le publie."
+
+#. module: magento_base
+#. odoo-python
+#: code:addons/magento_base/models/magento_backend_product.py:0
+msgid ""
+"The creation of an article on the site %(site)s failed. The article says why"
+" and what to do."
+msgstr "La création d'un article sur le site %(site)s a échoué. L'article dit pourquoi et quoi faire."
+
+#. module: magento_base
+#. odoo-python
+#: code:addons/magento_base/models/product.py:0
+msgid ""
+"The creation on Magento is planned: its outcome will be written on the "
+"article within a few minutes."
+msgstr "La création sur Magento est prévue : son résultat s'écrira sur l'article d'ici quelques minutes."
+
+#. module: magento_base
+#. odoo-python
+#: code:addons/magento_base/models/magento_backend_product.py:0
+msgid ""
+"The reference %(sku)s already exists on the site %(site)s: the article is "
+"linked to it, nothing was written on the site."
+msgstr "La référence %(sku)s existe déjà sur le site %(site)s : l'article y est relié, rien n'a été écrit sur le site."
+
+#. module: magento_base
+#. odoo-python
+#: code:addons/magento_base/models/magento_backend_image.py:0
+msgid ""
+"The site %(site)s could not give the main image of these products. Check the"
+" image of each on the site; it is read again when its file changes."
+msgstr "Le site %(site)s n'a pas pu donner l'image principale de ces produits. Vérifier l'image de chacun sur le site ; elle est relue quand son fichier change."
+
+#. module: magento_base
+#. odoo-python
+#: code:addons/magento_base/models/magento_backend_product.py:0
+msgid ""
+"The site %(site)s is not available: the article %(sku)s is not created. "
+"Click « Create on Magento » again later."
+msgstr "Le site %(site)s ne répond pas : l'article %(sku)s n'est pas créé. Cliquer de nouveau sur « Créer sur Magento » plus tard."
+
+#. module: magento_base
+#. odoo-python
+#: code:addons/magento_base/models/magento_backend_product.py:0
+msgid ""
+"The site %(site)s refused to create the article %(sku)s: %(error)s. Correct "
+"the article or the site, then click « Create on Magento » again."
+msgstr "Le site %(site)s a refusé de créer l'article %(sku)s : %(error)s. Corriger l'article ou le site, puis cliquer de nouveau sur « Créer sur Magento »."
+
+#. module: magento_base
+#: model:ir.model.fields,help:magento_base.field_magento_backend__tz
+msgid ""
+"Time zone in which the site gives the dates of its promotions: a promotion "
+"from the 10th to the 15th runs from the 10th at 0:00 to the 15th at 23:59 of"
+" this zone."
+msgstr "Fuseau horaire dans lequel le site donne les dates de ses promotions : une promotion du 10 au 15 court du 10 à 0 h au 15 à 23 h 59 de ce fuseau."
+
+#. module: magento_base
+#: model:ir.model.fields,field_description:magento_base.field_magento_backend__tz
+msgid "Time zone of the site"
+msgstr "Fuseau horaire du site"
+
+#. module: magento_base
+#: model:ir.model.fields,field_description:magento_base.field_magento_product__website_ids
+msgid "Websites on the site"
+msgstr "Sites web sur le site"
+
+#. module: magento_base
+#: model:ir.model.fields,help:magento_base.field_magento_flow__note
+msgid ""
+"What the last pass left aside without failing (for instance a store view "
+"without pricelist). Written by the pass itself."
+msgstr "Ce que le dernier passage a laissé de côté sans échouer (par exemple une vue magasin sans liste de prix). Écrit par le passage lui-même."
+
+#. module: magento_base
+#: model:ir.model.fields.selection,name:magento_base.selection__product_pricelist_item__magento_price_kind__empty
+msgid "Without price on the site: 0, to enter"
+msgstr "Sans prix sur le site : 0, à saisir"
+
+#. module: magento_base
+#. odoo-python
+#: code:addons/magento_base/models/magento_backend_image.py:0
+msgid "not an image (%(type)s)"
+msgstr "pas une image (%(type)s)"
